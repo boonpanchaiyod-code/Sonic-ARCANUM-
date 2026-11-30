@@ -12,7 +12,8 @@ export type GameScreen =
   | 'WORLD_MAP'
   | 'DUNGEON_SELECT'
   | 'LOADING'
-  | 'BATTLE';
+  | 'BATTLE'
+  | 'CHARACTER_FACTORY';
 
 export type BattlePhase =
   | 'PLAYING'
@@ -212,6 +213,7 @@ export interface SaveData {
   hasStarted: boolean;
   origin: OriginVerse;
   heroClass: HeroClassId;
+  activeFactoryHeroId?: string | null;
   level: number;
   exp: number;
   gold: number;

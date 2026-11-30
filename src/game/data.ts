@@ -533,6 +533,7 @@ export const DEFAULT_SAVE_DATA: SaveData = {
   hasStarted: false,
   origin: 'male',
   heroClass: 'swordsman',
+  activeFactoryHeroId: null,
   level: 1,
   exp: 0,
   gold: 500,

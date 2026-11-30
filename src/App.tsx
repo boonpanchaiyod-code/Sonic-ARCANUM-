@@ -25,6 +25,9 @@ import { WorldMapScreen } from './components/WorldMapScreen';
 import { DungeonSelectScreen } from './components/DungeonSelectScreen';
 import { StageLoadingScreen } from './components/StageLoadingScreen';
 import { BattleScreen } from './components/BattleScreen';
+import { CharacterFactoryScreen } from './components/CharacterFactoryScreen';
+import { buildInitial48Roster } from './factory/rosterBlueprints';
+import type { CharacterRecord } from './factory/types';
 
 const STORAGE_KEY = 'sonic_arcanum_save_v1';
 
@@ -49,8 +52,39 @@ export default function App() {
     return 'STARTUP';
   });
   const [activeRegionId, setActiveRegionId] = useState<string>(REGIONS[0].id);
-  const [activeStageId, setActiveStageId] = useState<string>(STAGES[0].id);
+  const [activeStageId, setActiveStageId] = useState<string>(() => {
+    const reqStage = new URLSearchParams(window.location.search).get('stage');
+    return reqStage && STAGES.some((s) => s.id === reqStage) ? reqStage : STAGES[0].id;
+  });
   const [activeDifficulty, setActiveDifficulty] = useState<StageDifficulty>('normal');
+  const [factoryCharacters, setFactoryCharacters] = useState<CharacterRecord[]>(() =>
+    buildInitial48Roster()
+  );
+  const [factoryReturnScreen, setFactoryReturnScreen] = useState<GameScreen>('TITLE');
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/factory/state')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && Array.isArray(data.characters)) {
+          setFactoryCharacters(data.characters);
+        }
+      })
+      .catch(() => {
+        // Keep bundled initial roster fallback
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const integratedFactoryHeroes = factoryCharacters.filter(
+    (c) => c.integratedInGame && c.approvalStatus === 'approved' && Boolean(c.imageAssetRef)
+  );
+  const activeFactoryHero = save.activeFactoryHeroId
+    ? integratedFactoryHeroes.find((c) => c.id === save.activeFactoryHeroId) ?? null
+    : null;
 
   useEffect(() => {
     soundEngine.enabled = save.settings.soundEnabled;
@@ -91,12 +125,49 @@ export default function App() {
 
   const handleSelectOrigin = useCallback((origin: OriginVerse) => {
     soundEngine.playUiClick();
-    setSave((prev) => ({ ...prev, origin }));
+    setSave((prev) => ({ ...prev, origin, activeFactoryHeroId: null }));
   }, []);
 
   const handleSelectClass = useCallback((heroClass: HeroClassId) => {
     soundEngine.playUiClick();
-    setSave((prev) => ({ ...prev, heroClass }));
+    setSave((prev) => ({ ...prev, heroClass, activeFactoryHeroId: null }));
+  }, []);
+
+  const handleSelectFactoryHero = useCallback((hero: CharacterRecord) => {
+    soundEngine.playUiClick();
+    setSave((prev) => ({
+      ...prev,
+      origin: hero.gender,
+      heroClass: hero.combatBaseClass,
+      activeFactoryHeroId: hero.id,
+    }));
+  }, []);
+
+  const handleDeployAndPlayFactoryHero = useCallback(async (hero: CharacterRecord) => {
+    soundEngine.playUiClick();
+    if (!hero.integratedInGame) {
+      try {
+        const res = await fetch('/api/factory/integrate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ characterId: hero.id, integrated: true }),
+        });
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.characters)) {
+          setFactoryCharacters(data.characters);
+        }
+      } catch {
+        // Ignore network errors and proceed locally if already approved
+      }
+    }
+    setSave((prev) => ({
+      ...prev,
+      hasStarted: true,
+      origin: hero.gender,
+      heroClass: hero.combatBaseClass,
+      activeFactoryHeroId: hero.id,
+    }));
+    setScreen('CHARACTER_PROFILE');
   }, []);
 
   const handleConfirmHero = useCallback(() => {
@@ -230,6 +301,20 @@ export default function App() {
     );
   }
 
+  if (screen === 'CHARACTER_FACTORY') {
+    return (
+      <CharacterFactoryScreen
+        characters={factoryCharacters}
+        onCharactersSync={setFactoryCharacters}
+        onDeployAndPlay={handleDeployAndPlayFactoryHero}
+        onBack={() => {
+          soundEngine.playUiClick();
+          setScreen(factoryReturnScreen);
+        }}
+      />
+    );
+  }
+
   if (screen === 'TITLE') {
     return (
       <TitleScreen
@@ -242,6 +327,11 @@ export default function App() {
           soundEngine.playUiClick();
           setScreen('LOBBY');
         }}
+        onOpenFactory={() => {
+          soundEngine.playUiClick();
+          setFactoryReturnScreen('TITLE');
+          setScreen('CHARACTER_FACTORY');
+        }}
         onUpdateSettings={handleUpdateSettings}
         onResetSave={handleResetSave}
       />
@@ -253,10 +343,13 @@ export default function App() {
       <CharacterSelectScreen
         origin={save.origin}
         heroClass={save.heroClass}
+        activeFactoryHeroId={save.activeFactoryHeroId}
+        integratedFactoryHeroes={integratedFactoryHeroes}
         level={save.level}
         weaponLevel={save.weaponLevel}
         onSelectOrigin={handleSelectOrigin}
         onSelectClass={handleSelectClass}
+        onSelectFactoryHero={handleSelectFactoryHero}
         onNextProfile={() => {
           soundEngine.playUiClick();
           setScreen('CHARACTER_PROFILE');
@@ -274,6 +367,7 @@ export default function App() {
       <CharacterProfileScreen
         origin={save.origin}
         heroClass={save.heroClass}
+        activeFactoryHero={activeFactoryHero}
         level={save.level}
         weaponLevel={save.weaponLevel}
         onBack={() => {
@@ -289,6 +383,7 @@ export default function App() {
     return (
       <LobbyScreen
         save={save}
+        activeFactoryHero={activeFactoryHero}
         onEnterWorldMap={() => {
           soundEngine.playUiClick();
           setScreen('WORLD_MAP');
@@ -300,6 +395,11 @@ export default function App() {
         onViewProfile={() => {
           soundEngine.playUiClick();
           setScreen('CHARACTER_PROFILE');
+        }}
+        onOpenFactory={() => {
+          soundEngine.playUiClick();
+          setFactoryReturnScreen('LOBBY');
+          setScreen('CHARACTER_FACTORY');
         }}
         onBackTitle={() => {
           soundEngine.playUiClick();
@@ -357,6 +457,7 @@ export default function App() {
   return (
     <BattleScreen
       save={save}
+      activeFactoryHero={activeFactoryHero}
       stageId={activeStageId}
       difficulty={activeDifficulty}
       onToggleSound={handleToggleSound}

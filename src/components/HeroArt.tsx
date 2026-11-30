@@ -1,13 +1,25 @@
 import React, { useState } from 'react';
 import type { HeroClassId, OriginVerse } from '../game/types';
-import swordsmanChibiArt from '../assets/images/swordsman_chibi_art_1795998757755.jpg';
-import archerChibiArt from '../assets/images/archer_chibi_art_1795998758536.jpg';
-import mageChibiArt from '../assets/images/mage_chibi_art_1795998759294.jpg';
+import swordsmanMaleArt from '../assets/images/swordsman_chibi_art_1795998757755.jpg';
+import swordsmanFemaleArt from '../assets/images/swordsman_female_hero_1796035285309.jpg';
+import archerMaleArt from '../assets/images/archer_male_hero_1796035286775.jpg';
+import archerFemaleArt from '../assets/images/archer_chibi_art_1795998758536.jpg';
+import mageMaleArt from '../assets/images/mage_chibi_art_1795998759294.jpg';
+import mageFemaleArt from '../assets/images/mage_female_hero_1796035287257.jpg';
 
-const HERO_ART_MAP: Record<HeroClassId, string> = {
-  swordsman: swordsmanChibiArt,
-  archer: archerChibiArt,
-  mage: mageChibiArt,
+const HERO_ART_MAP: Record<HeroClassId, Record<OriginVerse, string>> = {
+  swordsman: {
+    male: swordsmanMaleArt,
+    female: swordsmanFemaleArt,
+  },
+  archer: {
+    male: archerMaleArt,
+    female: archerFemaleArt,
+  },
+  mage: {
+    male: mageMaleArt,
+    female: mageFemaleArt,
+  },
 };
 
 export function SonicArcanumLogo({
@@ -22,7 +34,7 @@ export function SonicArcanumLogo({
     <div className="flex flex-col items-center select-none">
       <svg
         viewBox="0 0 560 190"
-        className={isLg ? 'w-[340px] sm:w-[480px] h-auto drop-shadow-[0_10px_28px_rgba(0,0,0,0.8)]' : 'w-[210px] h-auto'}
+        className={isLg ? 'w-[320px] sm:w-[480px] h-auto drop-shadow-[0_10px_28px_rgba(0,0,0,0.8)]' : 'w-[210px] h-auto'}
         role="img"
         aria-label="Sonic Arcanum"
       >
@@ -127,19 +139,19 @@ export function SonicArcanumLogo({
 
         {/* Banner Plaque */}
         <path
-          d="M150 148 L410 148 L424 162 L410 176 L150 176 L136 162 Z"
+          d="M108 148 L452 148 L466 162 L452 176 L108 176 L94 162 Z"
           fill="#0B183B"
           stroke="url(#saGoldGrad)"
           strokeWidth="1.8"
         />
         <text
           x="280"
-          y="167"
+          y="166"
           textAnchor="middle"
           fontFamily="Cinzel, Georgia, serif"
           fontWeight="700"
-          fontSize="13"
-          letterSpacing="3.5"
+          fontSize="11.5"
+          letterSpacing="2.8"
           fill="#FDE68A"
         >
           {subtitle}
@@ -154,35 +166,38 @@ export function HeroPortrait({
   origin,
   className = 'w-40 h-48',
   variant = 'full',
+  overrideSrc,
+  overrideAlt,
 }: {
   heroClass: HeroClassId;
   origin: OriginVerse;
   className?: string;
   variant?: 'full' | 'bust';
+  overrideSrc?: string | null;
+  overrideAlt?: string;
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const currentKey = overrideSrc ? `custom-${overrideSrc}` : `${heroClass}-${origin}`;
 
-  if (!imgFailed) {
-    const imgSrc = HERO_ART_MAP[heroClass];
+  if (failedKey !== currentKey) {
+    const imgSrc = overrideSrc || HERO_ART_MAP[heroClass][origin];
     const verseTint =
       origin === 'female'
-        ? 'ring-rose-400/50 border-amber-300/75'
-        : 'ring-sky-400/40 border-amber-300/75';
+        ? 'ring-amber-300/35 border-amber-300/80'
+        : 'ring-sky-400/35 border-amber-300/80';
     return (
       <div
-        className={`relative overflow-hidden rounded-xl border ${verseTint} bg-[#081433] shadow-[0_6px_18px_rgba(2,6,23,0.65)] ${className}`}
+        className={`relative overflow-hidden rounded-xl border ${verseTint} bg-[#081433] shadow-[0_8px_22px_rgba(2,6,23,0.7)] ${className}`}
       >
         <img
           src={imgSrc}
-          alt=""
-          onError={() => setImgFailed(true)}
+          alt={overrideAlt || `${heroClass} ${origin}`}
+          referrerPolicy="no-referrer"
+          onError={() => setFailedKey(currentKey)}
           className={`w-full h-full object-cover ${
-            variant === 'bust' ? 'object-[50%_22%] scale-125' : 'object-center'
+            variant === 'bust' ? 'object-[50%_18%] scale-125' : 'object-top'
           }`}
         />
-        {origin === 'female' && variant === 'full' && (
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-rose-500/20 via-transparent to-transparent" />
-        )}
       </div>
     );
   }

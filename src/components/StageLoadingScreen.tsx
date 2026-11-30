@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { STAGES } from '../game/data';
 import mushroomForestVista from '../assets/images/mushroom_forest_vista_1795998760520.jpg';
+import bossForestGuardian from '../assets/images/boss_forest_guardian_1796035288861.jpg';
 
 interface StageLoadingScreenProps {
   stageId: string;
@@ -46,10 +47,11 @@ export function StageLoadingScreen({ stageId, onReady }: StageLoadingScreenProps
     <main className="relative w-full h-full overflow-hidden flex flex-col items-center justify-center bg-[#07112B] p-6 text-center">
       {!bgFailed && (
         <img
-          src={mushroomForestVista}
+          src={stage.bossId ? bossForestGuardian : mushroomForestVista}
           alt=""
+          referrerPolicy="no-referrer"
           onError={() => setBgFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none"
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-[#07112B]/70 via-[#0F245D]/75 to-[#050A1C]/95 pointer-events-none" />

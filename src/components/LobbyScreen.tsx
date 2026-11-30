@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Hammer, ScrollText, Users, ArrowLeft, Sparkles, Heart, UserCheck } from 'lucide-react';
+import { Compass, Hammer, ScrollText, Users, ArrowLeft, Sparkles, Heart, UserCheck, Wand2 } from 'lucide-react';
 import { HERO_CLASSES } from '../game/data';
 import {
   computeHeroStats,
@@ -8,13 +8,18 @@ import {
   getWeaponUpgradeCost,
 } from '../game/rules';
 import type { SaveData } from '../game/types';
+import type { CharacterRecord } from '../factory/types';
 import { Hero3DPreview } from './Hero3DPreview';
+import { HeroPortrait } from './HeroArt';
+import mushroomForestVista from '../assets/images/mushroom_forest_vista_1795998760520.jpg';
 
 interface LobbyScreenProps {
   save: SaveData;
+  activeFactoryHero?: CharacterRecord | null;
   onEnterWorldMap: () => void;
   onSwitchHero: () => void;
   onViewProfile: () => void;
+  onOpenFactory: () => void;
   onBackTitle: () => void;
   onUpgradeWeapon: () => void;
   onBuyPotion: () => void;
@@ -23,9 +28,11 @@ interface LobbyScreenProps {
 
 export function LobbyScreen({
   save,
+  activeFactoryHero,
   onEnterWorldMap,
   onSwitchHero,
   onViewProfile,
+  onOpenFactory,
   onBackTitle,
   onUpgradeWeapon,
   onBuyPotion,
@@ -33,7 +40,9 @@ export function LobbyScreen({
 }: LobbyScreenProps) {
   const [tab, setTab] = useState<'status' | 'forge' | 'quests'>('status');
   const heroDef = HERO_CLASSES[save.heroClass];
-  const heroName = heroDef.names[save.origin];
+  const heroName = activeFactoryHero ? activeFactoryHero.name : heroDef.names[save.origin];
+  const heroJobDisplay = activeFactoryHero ? activeFactoryHero.coreJob : heroDef.title;
+  const heroWeaponDisplay = activeFactoryHero ? activeFactoryHero.weapon : heroDef.weaponName;
   const stats = computeHeroStats(save.heroClass, save.level, save.weaponLevel);
   const expReq = getExpRequiredForLevel(save.level);
   const upgradeCost = getWeaponUpgradeCost(save.weaponLevel);
@@ -76,7 +85,7 @@ export function LobbyScreen({
         <section className="lg:col-span-5 arcanum-panel rounded-xl p-5 flex flex-col items-center justify-between text-center">
           <div className="w-full flex items-center justify-between text-xs text-sky-200/85">
             <span>
-              Lv.{save.level} · {heroDef.title}
+              Lv.{save.level} · {heroJobDisplay}
             </span>
             <span className="font-mono-num text-amber-300">
               EXP {save.exp}/{expReq}
@@ -93,11 +102,21 @@ export function LobbyScreen({
           </div>
 
           <div className="w-full space-y-3">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-white">{heroName}</h2>
-              <p className="text-xs text-amber-200/90">
-                {heroDef.weaponName} +{save.weaponLevel} · {save.origin === 'male' ? 'Male Verse' : 'Female Verse'}
-              </p>
+            <div className="flex items-center gap-3 text-left">
+              <HeroPortrait
+                heroClass={save.heroClass}
+                origin={save.origin}
+                overrideSrc={activeFactoryHero?.imageAssetRef}
+                overrideAlt={heroName}
+                variant="bust"
+                className="w-12 h-14 shrink-0"
+              />
+              <div className="min-w-0">
+                <h2 className="font-display text-2xl font-bold text-white truncate">{heroName}</h2>
+                <p className="text-xs text-amber-200/90 truncate">
+                  {heroWeaponDisplay} +{save.weaponLevel} · {save.origin === 'male' ? 'Male Verse' : 'Female Verse'}
+                </p>
+              </div>
             </div>
 
             <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
@@ -125,6 +144,14 @@ export function LobbyScreen({
                 Switch Hero
               </button>
             </div>
+            <button
+              type="button"
+              onClick={onOpenFactory}
+              className="arcanum-btn-blue w-full py-2 px-3 rounded-lg text-xs font-semibold border-amber-400/50 text-amber-200 uppercase tracking-wider flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            >
+              <Wand2 className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+              AI Character Factory
+            </button>
           </div>
         </section>
 
@@ -193,11 +220,21 @@ export function LobbyScreen({
                     </div>
                   ))}
                 </div>
-                <p className="text-sm text-sky-100/85 leading-relaxed">
-                  Prepare for expedition into Mushroom Forest. Enhance your{' '}
-                  {heroDef.weaponName} at the Forge or carry Healing Potions before confronting the
-                  Forest Guardian.
-                </p>
+                <div className="relative rounded-lg overflow-hidden border border-amber-400/35 bg-[#081330]">
+                  <img
+                    src={mushroomForestVista}
+                    alt="Mushroom Forest expedition region"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-24 object-cover opacity-55"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#060D21]/90 via-[#081330]/75 to-transparent p-3.5 flex items-center">
+                    <p className="text-xs sm:text-sm text-sky-100/95 leading-relaxed max-w-md">
+                      Prepare for expedition into Mushroom Forest. Enhance your{' '}
+                      {heroDef.weaponName} at the Forge or carry Healing Potions before confronting
+                      the Forest Guardian.
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
 

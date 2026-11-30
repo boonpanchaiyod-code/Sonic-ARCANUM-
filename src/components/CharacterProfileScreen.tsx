@@ -3,12 +3,14 @@ import { ArrowLeft, Check, Sparkles } from 'lucide-react';
 import { HERO_CLASSES } from '../game/data';
 import { computeHeroStats } from '../game/rules';
 import type { HeroClassId, OriginVerse } from '../game/types';
+import type { CharacterRecord } from '../factory/types';
 import { Hero3DPreview } from './Hero3DPreview';
-import { SkillGlyph } from './HeroArt';
+import { HeroPortrait, SkillGlyph } from './HeroArt';
 
 interface CharacterProfileScreenProps {
   origin: OriginVerse;
   heroClass: HeroClassId;
+  activeFactoryHero?: CharacterRecord | null;
   level: number;
   weaponLevel: number;
   onBack: () => void;
@@ -18,6 +20,7 @@ interface CharacterProfileScreenProps {
 export function CharacterProfileScreen({
   origin,
   heroClass,
+  activeFactoryHero,
   level,
   weaponLevel,
   onBack,
@@ -25,7 +28,13 @@ export function CharacterProfileScreen({
 }: CharacterProfileScreenProps) {
   const activeDef = HERO_CLASSES[heroClass];
   const stats = computeHeroStats(heroClass, level, weaponLevel);
-  const heroName = activeDef.names[origin];
+  const heroName = activeFactoryHero ? activeFactoryHero.name : activeDef.names[origin];
+  const jobLabel = activeFactoryHero ? activeFactoryHero.coreJob : activeDef.title;
+  const subLabel = activeFactoryHero
+    ? `${activeFactoryHero.race} · ${activeFactoryHero.specialization}`
+    : activeDef.subtitle;
+  const weaponLabel = activeFactoryHero ? activeFactoryHero.weapon : activeDef.weaponName;
+  const bioLabel = activeFactoryHero ? activeFactoryHero.visualDescription : activeDef.description;
 
   return (
     <main className="relative w-full h-full overflow-y-auto bg-gradient-to-b from-[#0A173B] via-[#0F245D] to-[#060D21] p-4 sm:p-6 flex flex-col">
@@ -45,22 +54,22 @@ export function CharacterProfileScreen({
             Character Profile
           </h1>
           <p className="text-xs text-sky-200/80">
-            {activeDef.title} · {origin === 'male' ? 'Male Verse' : 'Female Verse'}
+            {jobLabel} · {origin === 'male' ? 'Male Verse' : 'Female Verse'}
           </p>
         </div>
 
         <span className="text-xs font-mono-num text-amber-200 px-3 py-1.5 rounded-lg bg-[#071330] border border-amber-400/40">
-          Lv.{level} · {activeDef.weaponName} +{weaponLevel}
+          Lv.{level} · {weaponLabel} +{weaponLevel}
         </span>
       </header>
 
       {/* Main Content */}
       <div className="max-w-5xl w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 py-5 items-stretch">
-        {/* Left: Interactive 3D Chibi Showcase */}
+        {/* Left: Interactive 3D Hero Showcase + Portrait Card */}
         <section className="lg:col-span-5 arcanum-panel rounded-xl p-5 flex flex-col items-center justify-between text-center">
           <div className="w-full flex items-center justify-between text-xs text-sky-200/85">
             <span className="font-semibold text-amber-300 uppercase tracking-wider">
-              3D Chibi Form
+              3D Hero Form
             </span>
             <span className="text-[11px] text-sky-300/80">Drag to rotate</span>
           </div>
@@ -74,12 +83,25 @@ export function CharacterProfileScreen({
             />
           </div>
 
-          <div className="w-full space-y-2 pt-2 border-t border-blue-800/60">
-            <h2 className="font-display text-2xl font-bold text-white">{heroName}</h2>
-            <p className="text-xs text-amber-200">
-              {activeDef.title} · {activeDef.subtitle}
-            </p>
-            <p className="text-xs text-sky-100/85 leading-relaxed">{activeDef.description}</p>
+          <div className="w-full pt-3 border-t border-blue-800/60 flex items-center gap-3.5 text-left">
+            <HeroPortrait
+              heroClass={heroClass}
+              origin={origin}
+              overrideSrc={activeFactoryHero?.imageAssetRef}
+              overrideAlt={heroName}
+              className="w-16 h-20 shrink-0"
+            />
+            <div className="min-w-0 flex-1 space-y-1">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-white truncate">
+                {heroName}
+              </h2>
+              <p className="text-xs text-amber-200">
+                {jobLabel} · {subLabel}
+              </p>
+              <p className="text-xs text-sky-100/85 leading-relaxed line-clamp-3">
+                {bioLabel}
+              </p>
+            </div>
           </div>
         </section>
 

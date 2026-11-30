@@ -38,10 +38,12 @@ import type {
   SkillSlot,
   StageDifficulty,
 } from '../game/types';
+import type { CharacterRecord } from '../factory/types';
 import { HeroPortrait, SkillGlyph } from './HeroArt';
 
 interface BattleScreenProps {
   save: SaveData;
+  activeFactoryHero?: CharacterRecord | null;
   stageId: string;
   difficulty: StageDifficulty;
   onToggleSound: () => void;
@@ -97,6 +99,7 @@ const PATTERN_LABELS: Record<BossAttackPattern, string> = {
 
 export function BattleScreen({
   save,
+  activeFactoryHero,
   stageId,
   difficulty,
   onToggleSound,
@@ -113,7 +116,7 @@ export function BattleScreen({
   );
   const stage = STAGES[stageIndex] ?? STAGES[0];
   const heroDef = HERO_CLASSES[save.heroClass];
-  const heroName = heroDef.names[save.origin];
+  const heroName = activeFactoryHero ? activeFactoryHero.name : heroDef.names[save.origin];
   const heroStats = computeHeroStats(save.heroClass, save.level, save.weaponLevel);
 
   const stageMountRef = useRef<HTMLDivElement | null>(null);
@@ -215,8 +218,8 @@ export function BattleScreen({
       const sim = simRef.current;
       sim.labels.push({
         id: sim.uidCounter++,
-        x: Math.max(40, Math.min(w - 40, proj.sx)),
-        y: Math.max(60, Math.min(h - 90, proj.sy)),
+        x: Math.max(58, Math.min(w - 68, proj.sx)),
+        y: Math.max(76, Math.min(h - 96, proj.sy)),
         text,
         color,
         scale,
@@ -1055,7 +1058,7 @@ export function BattleScreen({
       }
 
       if (controller.isSoftwareGl) {
-        timerId = scheduleAfterDraw(controller.renderer.getContext(), 220, () =>
+        timerId = scheduleAfterDraw(controller.renderer.getContext(), 520, () =>
           tick(performance.now())
         );
       } else {
@@ -1188,6 +1191,8 @@ export function BattleScreen({
               <HeroPortrait
                 heroClass={save.heroClass}
                 origin={save.origin}
+                overrideSrc={activeFactoryHero?.imageAssetRef}
+                overrideAlt={heroName}
                 variant="bust"
                 className="w-10 h-10 sm:w-12 sm:h-12"
               />
@@ -1232,30 +1237,30 @@ export function BattleScreen({
             </div>
 
             {hud.boss && (
-              <div className="w-full arcanum-hud-panel rounded-lg p-1.5 px-3">
-                <div className="flex justify-between text-[11px] font-display font-bold text-rose-300 mb-1">
-                  <span>
+              <div className="w-full rounded-xl p-2 px-3.5 bg-[#120714]/90 border-2 border-rose-500/70 shadow-[0_6px_22px_rgba(190,18,60,0.45)]">
+                <div className="flex justify-between items-center text-[11px] font-display font-bold text-rose-200 mb-1.5">
+                  <span className="truncate">
                     {hud.boss.name}{' '}
-                    <span className="text-amber-300 uppercase">
+                    <span className="ml-1 text-amber-300 uppercase">
                       [{hud.boss.phase === 'enrage' ? 'ENRAGE' : hud.boss.phase === 'phase2' ? 'PHASE 2' : 'PHASE 1'}]
                     </span>
                   </span>
-                  <span className="font-mono-num">
+                  <span className="font-mono-num text-amber-200 shrink-0 ml-2">
                     {hud.boss.hp}/{hud.boss.maxHp}
                   </span>
                 </div>
-                <div className="h-2.5 bg-slate-950 rounded-sm overflow-hidden border border-rose-500/40">
+                <div className="h-3 bg-slate-950 rounded-sm overflow-hidden border border-amber-400/50">
                   <div
                     className={`h-full transition-all duration-150 ${
                       hud.boss.phase === 'enrage'
-                        ? 'bg-gradient-to-r from-red-700 to-rose-400'
+                        ? 'bg-gradient-to-r from-red-700 via-rose-500 to-amber-400'
                         : 'bg-gradient-to-r from-rose-600 to-amber-500'
                     }`}
                     style={{ width: `${Math.max(0, (hud.boss.hp / hud.boss.maxHp) * 100)}%` }}
                   />
                 </div>
                 {hud.boss.isTelegraphing && hud.boss.pattern && (
-                  <div className="mt-1 text-center text-[11px] font-bold text-amber-300 tracking-wider uppercase">
+                  <div className="mt-1.5 text-center text-[11px] font-bold text-amber-300 tracking-wider uppercase">
                     Warning: {PATTERN_LABELS[hud.boss.pattern]}
                   </div>
                 )}
@@ -1352,72 +1357,98 @@ export function BattleScreen({
             />
           </div>
 
-          {/* Bottom-Right: Dash + 4 Skills + Basic Attack */}
-          <div className="pointer-events-auto flex items-end gap-1 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              tabIndex={-1}
-              onClick={(e) => {
-                e.currentTarget.blur();
-                triggerDash();
-              }}
-              aria-label="4-Way Dash [Shift]"
-              className="relative w-9 h-9 sm:w-12 sm:h-12 rounded-full arcanum-hud-panel flex flex-col items-center justify-center text-sky-200 hover:border-amber-300 cursor-pointer"
-            >
-              <SkillGlyph heroClass={save.heroClass} slot="dash" className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-              <span className="text-[7px] sm:text-[9px] font-mono-num text-amber-200">
-                {hud.cooldowns.dash > 0 ? `${hud.cooldowns.dash}s` : 'Dash'}
-              </span>
-            </button>
+          {/* Bottom-Right: Mobile RPG Radial-Cluster (2-row arc around prominent ATK) */}
+          <div className="pointer-events-auto flex flex-col items-end gap-1.5 sm:gap-2 shrink-0">
+            {/* Upper arc row: Dash + Q / E / F */}
+            <div className="flex items-center gap-1.5 sm:gap-2 pr-1">
+              <button
+                type="button"
+                tabIndex={-1}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  triggerDash();
+                }}
+                aria-label="4-Way Dash [Shift]"
+                className="relative w-9 h-9 sm:w-12 sm:h-12 rounded-full arcanum-hud-panel flex flex-col items-center justify-center text-sky-200 hover:border-amber-300 shadow-[0_4px_14px_rgba(2,6,23,0.65)] cursor-pointer"
+              >
+                <SkillGlyph heroClass={save.heroClass} slot="dash" className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+                <span className="text-[7px] sm:text-[9px] font-mono-num text-amber-200">
+                  {hud.cooldowns.dash > 0 ? `${hud.cooldowns.dash}s` : 'Dash'}
+                </span>
+              </button>
 
-            {heroDef.skills
-              .filter((s) => s.slot !== 'basic')
-              .map((sk) => {
-                const cd = hud.cooldowns[sk.slot];
-                const lowMp = hud.mp < sk.mpCost;
-                const isUlt = sk.slot === 'ultimate';
-                return (
-                  <button
-                    key={sk.id}
-                    type="button"
-                    tabIndex={-1}
-                    onClick={(e) => {
-                      e.currentTarget.blur();
-                      triggerSkill(sk.slot);
-                    }}
-                    aria-label={`${sk.name} [${sk.hotkey}]`}
-                    className={`relative rounded-full flex flex-col items-center justify-center border-2 transition-transform active:scale-95 cursor-pointer ${
-                      isUlt
-                        ? 'w-11 h-11 sm:w-15 sm:h-15 bg-gradient-to-b from-amber-500 to-amber-700 border-amber-200 text-slate-950'
-                        : 'w-9 h-9 sm:w-13 sm:h-13 arcanum-hud-panel text-white'
-                    } ${cd > 0 || lowMp ? 'opacity-55' : ''}`}
-                    style={!isUlt ? { color: sk.accentHex } : undefined}
-                  >
-                    <SkillGlyph heroClass={save.heroClass} slot={sk.slot} className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                    <span
-                      className={`text-[7px] sm:text-[9px] font-mono-num font-bold ${
-                        isUlt ? 'text-slate-950' : 'text-sky-100'
+              {heroDef.skills
+                .filter((s) => s.slot !== 'basic' && s.slot !== 'ultimate')
+                .map((sk) => {
+                  const cd = hud.cooldowns[sk.slot];
+                  const lowMp = hud.mp < sk.mpCost;
+                  return (
+                    <button
+                      key={sk.id}
+                      type="button"
+                      tabIndex={-1}
+                      onClick={(e) => {
+                        e.currentTarget.blur();
+                        triggerSkill(sk.slot);
+                      }}
+                      aria-label={`${sk.name} [${sk.hotkey}]`}
+                      className={`relative w-10 h-10 sm:w-13 sm:h-13 rounded-full arcanum-hud-panel text-white flex flex-col items-center justify-center border-2 shadow-[0_4px_14px_rgba(2,6,23,0.65)] transition-transform active:scale-95 cursor-pointer ${
+                        cd > 0 || lowMp ? 'opacity-55' : ''
+                      }`}
+                      style={{ color: sk.accentHex }}
+                    >
+                      <SkillGlyph heroClass={save.heroClass} slot={sk.slot} className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <span className="text-[7px] sm:text-[9px] font-mono-num font-bold text-sky-100">
+                        {cd > 0 ? `${cd}s` : sk.hotkey}
+                      </span>
+                    </button>
+                  );
+                })}
+            </div>
+
+            {/* Lower primary row: Ultimate [R] + Prominent Basic Attack [ATK] */}
+            <div className="flex items-end gap-2 sm:gap-2.5">
+              {heroDef.skills
+                .filter((s) => s.slot === 'ultimate')
+                .map((sk) => {
+                  const cd = hud.cooldowns[sk.slot];
+                  const lowMp = hud.mp < sk.mpCost;
+                  return (
+                    <button
+                      key={sk.id}
+                      type="button"
+                      tabIndex={-1}
+                      onClick={(e) => {
+                        e.currentTarget.blur();
+                        triggerSkill(sk.slot);
+                      }}
+                      aria-label={`${sk.name} [${sk.hotkey}]`}
+                      className={`relative w-12 h-12 sm:w-15 sm:h-15 rounded-full bg-gradient-to-b from-amber-400 via-amber-500 to-amber-700 border-2 border-amber-100 text-slate-950 shadow-[0_6px_18px_rgba(245,158,11,0.45)] flex flex-col items-center justify-center transition-transform active:scale-95 cursor-pointer ${
+                        cd > 0 || lowMp ? 'opacity-55' : ''
                       }`}
                     >
-                      {cd > 0 ? `${cd}s` : sk.hotkey}
-                    </span>
-                  </button>
-                );
-              })}
+                      <SkillGlyph heroClass={save.heroClass} slot={sk.slot} className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <span className="text-[8px] sm:text-[9px] font-mono-num font-extrabold text-slate-950">
+                        {cd > 0 ? `${cd}s` : sk.hotkey}
+                      </span>
+                    </button>
+                  );
+                })}
 
-            <button
-              type="button"
-              tabIndex={-1}
-              onClick={(e) => {
-                e.currentTarget.blur();
-                triggerSkill('basic');
-              }}
-              aria-label="Basic Attack [Space]"
-              className="w-12 h-12 sm:w-16 sm:h-16 rounded-full arcanum-btn-blue border-2 border-amber-300 flex flex-col items-center justify-center text-white active:scale-95 cursor-pointer"
-            >
-              <SkillGlyph heroClass={save.heroClass} slot="basic" className="w-5 h-5 sm:w-7 sm:h-7" />
-              <span className="text-[8px] sm:text-[10px] font-mono-num font-bold text-amber-200">ATK</span>
-            </button>
+              <button
+                type="button"
+                tabIndex={-1}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  triggerSkill('basic');
+                }}
+                aria-label="Basic Attack [Space]"
+                className="w-14 h-14 sm:w-18 sm:h-18 rounded-full arcanum-btn-blue border-2 border-amber-300 shadow-[0_8px_22px_rgba(37,99,235,0.55)] flex flex-col items-center justify-center text-white active:scale-95 cursor-pointer"
+              >
+                <SkillGlyph heroClass={save.heroClass} slot="basic" className="w-6 h-6 sm:w-8 sm:h-8" />
+                <span className="text-[9px] sm:text-[10px] font-mono-num font-bold text-amber-200">ATK</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1425,12 +1456,12 @@ export function BattleScreen({
       {/* 3D Chibi Ultimate Cinematic Banner Overlay (Hero renders directly in 3D Scene!) */}
       {phase === 'CUTSCENE' && cutsceneSkill && (
         <div
-          className="fixed inset-x-0 top-14 sm:top-16 z-30 flex flex-col items-center pointer-events-none text-center px-4"
+          className="fixed inset-x-0 top-24 sm:top-20 z-30 flex flex-col items-center pointer-events-none text-center px-4"
           role="status"
           aria-live="polite"
         >
-          <div className="px-6 py-2 rounded-xl bg-[#060D21]/85 border border-amber-400/65 shadow-2xl">
-            <div className="font-display font-extrabold text-xl sm:text-3xl text-amber-300 tracking-widest uppercase">
+          <div className="px-5 py-2 rounded-xl bg-[#060D21]/88 border border-amber-400/75 shadow-2xl">
+            <div className="font-display font-extrabold text-lg sm:text-3xl text-amber-300 tracking-wider uppercase">
               Ultimate Skill — {heroName}!
             </div>
             <div className="mt-0.5 font-display text-xs sm:text-base font-bold text-sky-100 tracking-wider uppercase">
@@ -1505,6 +1536,8 @@ export function BattleScreen({
               <HeroPortrait
                 heroClass={save.heroClass}
                 origin={save.origin}
+                overrideSrc={activeFactoryHero?.imageAssetRef}
+                overrideAlt={heroName}
                 className="w-16 h-20 shrink-0"
               />
               <div className="min-w-0 flex-1 text-center">

@@ -600,6 +600,10 @@ export function normalizeSaveData(raw: unknown): SaveData {
     origin: obj.origin === 'female' ? 'female' : 'male',
     heroClass:
       obj.heroClass === 'archer' || obj.heroClass === 'mage' ? obj.heroClass : 'swordsman',
+    activeFactoryHeroId:
+      typeof obj.activeFactoryHeroId === 'string' && obj.activeFactoryHeroId.trim().length > 0
+        ? obj.activeFactoryHeroId
+        : null,
     level: Math.max(1, Math.floor(Number(obj.level) || 1)),
     exp: Math.max(0, Math.floor(Number(obj.exp) || 0)),
     gold: Math.max(0, Math.floor(Number(obj.gold) || 0)),

@@ -64,9 +64,10 @@ export class Battle3DController {
   private chibiRig: ChibiHeroRig;
   private shieldBubble: THREE.Mesh;
   private ultBurstRing: THREE.Mesh;
+  private slashArcMesh: THREE.Mesh;
 
   private enemyMeshes = new Map<string, THREE.Group>();
-  private projectileMeshes = new Map<string, THREE.Mesh>();
+  private projectileMeshes = new Map<string, THREE.Object3D>();
   private burstParticles: BurstFXItem[] = [];
   private burstGeo = new THREE.SphereGeometry(0.11, 8, 8);
 
@@ -127,45 +128,49 @@ export class Battle3DController {
 
     this.scene = new THREE.Scene();
     const skyColor =
-      environment === 'forest' ? 0x7dd3fc : environment === 'ruins' ? 0x60a5fa : 0x6366f1;
+      environment === 'forest' ? 0xa5d8ff : environment === 'ruins' ? 0x93c5fd : 0x818cf8;
     this.scene.background = new THREE.Color(skyColor);
-    this.scene.fog = new THREE.FogExp2(skyColor, 0.021);
+    this.scene.fog = new THREE.FogExp2(skyColor, 0.0145);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
     this.scene.environment = this.envTarget.texture;
     pmrem.dispose();
 
-    this.camera = new THREE.PerspectiveCamera(62, width / height, 0.1, 80);
+    this.camera = new THREE.PerspectiveCamera(64, width / height, 0.08, 90);
     this.camera.position.copy(this.camPos);
     this.scene.add(this.camera);
 
-    // Sunlit fantasy lighting: warm golden sun + bright cerulean sky hemisphere + portal fill
-    const hemi = new THREE.HemisphereLight(0xbae6fd, 0x166534, 1.05);
-    const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.75);
-    dirLight.position.set(8, 14, 10);
+    // Sunlit fantasy lighting: warm golden sun + bright cerulean sky hemisphere + subtle cool rim + portal fill
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x166534, 1.15);
+    const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.95);
+    dirLight.position.set(-8, 16, 10);
     if (!this.isSoftwareGl) {
       dirLight.castShadow = true;
       dirLight.shadow.mapSize.set(1024, 1024);
       dirLight.shadow.camera.near = 1;
-      dirLight.shadow.camera.far = 35;
+      dirLight.shadow.camera.far = 36;
       dirLight.shadow.camera.left = -12;
       dirLight.shadow.camera.right = 12;
       dirLight.shadow.camera.top = 12;
       dirLight.shadow.camera.bottom = -12;
       dirLight.shadow.bias = -0.0005;
     }
-    const portalLight = new THREE.PointLight(0x38bdf8, 2.2, 16, 1.6);
-    portalLight.position.set(0, 2.2, -10.0);
-    this.scene.add(hemi, dirLight, portalLight);
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.72);
+    rimLight.position.set(10, 8, -12);
+    const portalLight = new THREE.PointLight(0x38bdf8, 2.4, 18, 1.5);
+    portalLight.position.set(0, 2.2, -10.5);
+    this.scene.add(hemi, dirLight, rimLight, portalLight);
 
-    this.textures = createProceduralTextureSet();
+    const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+    this.textures = createProceduralTextureSet(maxAniso);
     this.envRefs = buildMushroomForestEnvironment(environment, this.textures, this.isSoftwareGl);
     this.scene.add(this.envRefs.group);
 
     // First-person hands attached directly to camera
     this.handsRig = createFirstPersonHandsGroup(heroClass, origin);
     this.camera.add(this.handsRig.root);
+    this.applyResponsiveFraming(width / height);
 
     // Magic Shield dome attached to camera
     this.shieldBubble = new THREE.Mesh(
@@ -199,6 +204,26 @@ export class Battle3DController {
     this.ultBurstRing.visible = false;
     this.scene.add(this.ultBurstRing);
 
+    // First-Person Slash Arc Ribbon (attached to camera, textured crescent glow)
+    const slashColor =
+      heroClass === 'swordsman' ? 0x38bdf8 : heroClass === 'archer' ? 0x34d399 : 0xc084fc;
+    this.slashArcMesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.24, 0.56, 32, 1, -0.35, Math.PI * 1.05),
+      new THREE.MeshBasicMaterial({
+        map: this.textures.slashArc,
+        color: slashColor,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    this.slashArcMesh.position.set(0, -0.05, -1.25);
+    this.slashArcMesh.rotation.x = 0.25;
+    this.slashArcMesh.visible = false;
+    this.camera.add(this.slashArcMesh);
+
     // Pre-warm shaders for Ultimate Chibi & ring on GPU devices
     if (!this.isSoftwareGl) {
       this.chibiRig.group.visible = true;
@@ -213,12 +238,27 @@ export class Battle3DController {
     this.trauma = Math.min(1, this.trauma + amount);
   }
 
+  private applyResponsiveFraming(aspect: number): void {
+    const isPortrait = aspect < 1.0;
+    this.camera.aspect = aspect;
+    this.camera.fov = isPortrait ? 76 : 64;
+    this.camera.updateProjectionMatrix();
+
+    if (isPortrait) {
+      const xCompress = Math.max(0.46, Math.min(0.75, aspect * 1.15));
+      this.handsRig.root.position.set(0, -0.14, -0.28);
+      this.handsRig.root.scale.set(xCompress, 0.78, 0.78);
+    } else {
+      this.handsRig.root.position.set(0, 0, 0);
+      this.handsRig.root.scale.set(1, 1, 1);
+    }
+  }
+
   public resize(width: number, height: number): void {
     if (this.disposed) return;
     const w = Math.max(240, width);
     const h = Math.max(200, height);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
+    this.applyResponsiveFraming(w / h);
     this.renderer.setSize(w, h);
   }
 
@@ -303,8 +343,13 @@ export class Battle3DController {
 
     this.trauma = Math.max(0, this.trauma - dt * 1.9);
 
-    // 1. Animate Environment Spores & Glowing Stage Portal
+    // 1. Animate Environment Spores, Volumetric Sunbeams & Glowing Stage Portal
     this.envRefs.spores.rotation.y = elapsedSec * 0.04;
+    for (let i = 0; i < this.envRefs.sunBeams.length; i++) {
+      const beam = this.envRefs.sunBeams[i];
+      const bMat = beam.material as THREE.MeshBasicMaterial;
+      bMat.opacity = 0.16 + Math.sin(elapsedSec * 0.9 + i * 1.1) * 0.05;
+    }
     const pData = this.envRefs.portalGroup.userData as {
       ring: THREE.Mesh;
       vortex: THREE.Mesh;
@@ -316,7 +361,7 @@ export class Battle3DController {
     vortexMat.opacity = portalActive ? 0.85 + Math.sin(elapsedSec * 6) * 0.14 : 0.28;
     vortexMat.color.setHex(portalActive ? 0xfde047 : 0x38bdf8);
 
-    // 2. Sync Enemy 3D Groups
+    // 2. Sync Enemy 3D Groups + Articulated Animations
     const activeIds = new Set<string>();
     for (const enemy of enemies) {
       activeIds.add(enemy.uid);
@@ -329,10 +374,13 @@ export class Battle3DController {
 
       const wx = arenaToWorldX(enemy.x);
       const wz = arenaToWorldZ(enemy.z);
+      const hopPhase = elapsedSec * (enemy.archetype === 'boss' ? 3.2 : 5.5) + wx;
       const bob =
         enemy.aiState === 'ko'
           ? 0
-          : Math.abs(Math.sin(elapsedSec * (enemy.archetype === 'boss' ? 3.2 : 5.5) + wx)) * 0.12;
+          : enemy.kind === 'wisp'
+            ? Math.sin(hopPhase) * 0.14
+            : Math.abs(Math.sin(hopPhase)) * (enemy.kind === 'slime' ? 0.18 : 0.08);
       const lunge = enemy.aiState === 'attack' ? 0.55 : 0;
 
       group.position.set(wx, bob, wz + lunge);
@@ -340,6 +388,10 @@ export class Battle3DController {
       if (enemy.aiState === 'ko') {
         const koShrink = Math.max(0.05, 1 - enemy.koTimer * 2.4);
         group.scale.set(baseScale * koShrink, baseScale * koShrink, baseScale * koShrink);
+      } else if (enemy.kind === 'slime') {
+        const stretch = 1 + Math.sin(hopPhase * 2) * 0.08;
+        const squash = 1 / Math.sqrt(stretch);
+        group.scale.set(baseScale * squash, baseScale * stretch, baseScale * squash);
       } else {
         group.scale.setScalar(baseScale);
       }
@@ -349,14 +401,30 @@ export class Battle3DController {
       const pwz = arenaToWorldZ(playerZ);
       group.rotation.y = Math.atan2(pwx - wx, pwz - wz);
 
-      // Update telegraph danger ring + hit flash / boss enrage glow
-      const { telegraphRing, flashables } = group.userData as {
+      // Update telegraph danger ring, hit flash, and articulated arms
+      const { telegraphRing, flashables, leftArmPivot, rightArmPivot } = group.userData as {
         telegraphRing: THREE.Mesh;
         flashables: THREE.MeshStandardMaterial[];
+        leftArmPivot?: THREE.Group;
+        rightArmPivot?: THREE.Group;
       };
+      if (leftArmPivot && rightArmPivot) {
+        const armSwing =
+          enemy.aiState === 'telegraph'
+            ? -1.15
+            : enemy.aiState === 'attack'
+              ? 0.95
+              : Math.sin(elapsedSec * 2.6 + wx) * 0.18;
+        leftArmPivot.rotation.x = armSwing;
+        rightArmPivot.rotation.x = enemy.aiState === 'telegraph' || enemy.aiState === 'attack' ? armSwing : -armSwing;
+      } else if (rightArmPivot) {
+        rightArmPivot.rotation.x =
+          enemy.aiState === 'telegraph' ? -0.9 : enemy.aiState === 'attack' ? 1.0 : Math.sin(elapsedSec * 4) * 0.15;
+      }
+
       const tMat = telegraphRing.material as THREE.MeshBasicMaterial;
       if (enemy.aiState === 'telegraph') {
-        tMat.opacity = 0.45 + Math.sin(elapsedSec * 22) * 0.35;
+        tMat.opacity = 0.48 + Math.sin(elapsedSec * 22) * 0.35;
         telegraphRing.scale.setScalar(1 + Math.sin(elapsedSec * 14) * 0.12);
       } else {
         tMat.opacity = 0;
@@ -371,7 +439,8 @@ export class Battle3DController {
           mat.emissive.setHex(0xdc2626);
           mat.emissiveIntensity = 0.55 + Math.sin(elapsedSec * 10) * 0.25;
         } else {
-          mat.emissiveIntensity = mat.color.getHex() === 0xfacc15 ? 1.8 : 0.15;
+          const hex = mat.color.getHex();
+          mat.emissiveIntensity = hex === 0xf59e0b ? 1.15 : hex === 0x10b981 ? 0.95 : 0.22;
         }
       }
     }
@@ -384,30 +453,73 @@ export class Battle3DController {
       }
     }
 
-    // 3. Sync Projectiles
+    // 3. Sync Projectiles (Distinct Arrow Trails, Astral Orbs & Enemy Spore Bolts)
     const activeProjIds = new Set<string>();
     for (const p of projectiles) {
       activeProjIds.add(p.uid);
-      let mesh = this.projectileMeshes.get(p.uid);
-      if (!mesh) {
-        const geo = p.fromPlayer
-          ? new THREE.ConeGeometry(0.14, 0.55, 8)
-          : new THREE.SphereGeometry(0.2, 10, 10);
-        if (p.fromPlayer) geo.rotateX(-Math.PI / 2);
-        const mat = new THREE.MeshBasicMaterial({ color: p.color });
-        mesh = new THREE.Mesh(geo, mat);
-        this.scene.add(mesh);
-        this.projectileMeshes.set(p.uid, mesh);
+      let obj = this.projectileMeshes.get(p.uid);
+      if (!obj) {
+        if (p.fromPlayer && heroClass === 'archer') {
+          const arrowGroup = new THREE.Group();
+          const head = new THREE.Mesh(
+            new THREE.ConeGeometry(0.11, 0.32, 6),
+            new THREE.MeshBasicMaterial({ color: 0xfde047 })
+          );
+          head.rotation.x = -Math.PI / 2;
+          head.position.z = -0.22;
+          const shaft = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.03, 0.03, 0.78, 6),
+            new THREE.MeshBasicMaterial({ color: p.color })
+          );
+          shaft.rotation.x = Math.PI / 2;
+          shaft.position.z = 0.2;
+          arrowGroup.add(head, shaft);
+          obj = arrowGroup;
+        } else if (p.fromPlayer && heroClass === 'mage') {
+          const spellGroup = new THREE.Group();
+          const core = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.22, 0),
+            new THREE.MeshBasicMaterial({ color: p.color })
+          );
+          const halo = new THREE.Mesh(
+            new THREE.TorusGeometry(0.32, 0.035, 6, 18),
+            new THREE.MeshBasicMaterial({ color: 0xfef08a })
+          );
+          spellGroup.add(core, halo);
+          obj = spellGroup;
+        } else if (p.fromPlayer) {
+          const geo = new THREE.ConeGeometry(0.14, 0.55, 8);
+          geo.rotateX(-Math.PI / 2);
+          obj = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: p.color }));
+        } else {
+          const boltGroup = new THREE.Group();
+          const orb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.19, 10, 10),
+            new THREE.MeshBasicMaterial({ color: p.color })
+          );
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.27, 0.03, 6, 16),
+            new THREE.MeshBasicMaterial({ color: 0xfca5a5 })
+          );
+          boltGroup.add(orb, ring);
+          obj = boltGroup;
+        }
+        this.scene.add(obj);
+        this.projectileMeshes.set(p.uid, obj);
       }
-      mesh.position.set(arenaToWorldX(p.x), 1.15, arenaToWorldZ(p.z));
-      mesh.rotation.z += dt * 8;
+      obj.position.set(arenaToWorldX(p.x), 1.15, arenaToWorldZ(p.z));
+      obj.rotation.z += dt * 9;
     }
 
-    for (const [uid, mesh] of this.projectileMeshes.entries()) {
+    for (const [uid, obj] of this.projectileMeshes.entries()) {
       if (!activeProjIds.has(uid)) {
-        this.scene.remove(mesh);
-        mesh.geometry.dispose();
-        (mesh.material as THREE.Material).dispose();
+        this.scene.remove(obj);
+        obj.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            child.geometry.dispose();
+            (child.material as THREE.Material).dispose();
+          }
+        });
         this.projectileMeshes.delete(uid);
       }
     }
@@ -444,28 +556,26 @@ export class Battle3DController {
 
       const heroWorldZ = targetWorldZ - 2.2;
       this.chibiRig.group.position.set(targetWorldX, 0, heroWorldZ);
-      // Face +Z toward the cutscene camera with a dynamic heroic 3/4 turn
       this.chibiRig.group.rotation.y = 0.22 - cutsceneProgress * 0.45;
+      this.slashArcMesh.visible = false;
 
-      // Class-specific Chibi Ultimate animation
       if (heroClass === 'swordsman') {
         const leapY = Math.sin(cutsceneProgress * Math.PI) * 0.85;
         this.chibiRig.bodyPivot.position.y = leapY;
-        this.chibiRig.rightArm.rotation.x = -2.2 + cutsceneProgress * 3.1;
-        this.chibiRig.weaponPivot.rotation.x = Math.PI * 0.45;
+        this.chibiRig.rightArm.rotation.x = -1.35 + cutsceneProgress * 2.25;
+        this.chibiRig.weaponPivot.rotation.x = Math.PI * 0.42;
+        this.chibiRig.weaponPivot.rotation.z = -0.24;
       } else if (heroClass === 'archer') {
         const leapY = Math.sin(cutsceneProgress * Math.PI) * 1.1;
         this.chibiRig.bodyPivot.position.y = leapY;
         this.chibiRig.rightArm.rotation.x = -1.2;
         this.chibiRig.leftArm.rotation.x = -1.1;
       } else {
-        // Mage floats and raises celestial star staff high
         this.chibiRig.bodyPivot.position.y = 0.35 + Math.sin(cutsceneProgress * Math.PI * 3) * 0.12;
-        this.chibiRig.rightArm.rotation.x = -2.5;
-        this.chibiRig.leftArm.rotation.x = -2.1;
+        this.chibiRig.rightArm.rotation.x = -2.1;
+        this.chibiRig.leftArm.rotation.x = -1.8;
       }
 
-      // Expanding Ultimate Shockwave Ring beneath Chibi hero
       this.ultBurstRing.position.set(targetWorldX, 0.08, heroWorldZ);
       const ringScale = 0.6 + cutsceneProgress * 5.2;
       this.ultBurstRing.scale.setScalar(ringScale);
@@ -474,7 +584,6 @@ export class Battle3DController {
         1 - cutsceneProgress
       );
 
-      // Dramatic orbiting hero camera looking at the Chibi hero's front 3/4 pose
       const orbitAngle = -0.35 + cutsceneProgress * 0.75;
       this.scratchVec.set(
         targetWorldX + Math.sin(orbitAngle) * 3.25,
@@ -488,6 +597,10 @@ export class Battle3DController {
     } else {
       // Standard First-Person Weapon Combat Camera
       this.chibiRig.group.visible = false;
+      this.chibiRig.bodyPivot.position.y = 0;
+      this.chibiRig.rightArm.rotation.x = 0;
+      this.chibiRig.leftArm.rotation.x = 0;
+      this.chibiRig.weaponPivot.rotation.z = 0;
       this.ultBurstRing.visible = false;
       this.handsRig.root.visible = true;
       this.shieldBubble.visible = anim.shieldActive;
@@ -495,14 +608,14 @@ export class Battle3DController {
         this.shieldBubble.rotation.y += dt * 1.4;
       }
 
-      const bobY = Math.sin(anim.walkDist * 9) * 0.045;
+      const bobY = Math.sin(anim.walkDist * 9) * 0.04;
       const dashTilt = anim.dashTimer > 0 ? anim.dashDirX * -0.05 : 0;
-      this.scratchVec.set(targetWorldX, 1.68 + bobY, targetWorldZ);
+      this.scratchVec.set(targetWorldX, 1.62 + bobY, targetWorldZ);
       this.camPos.lerp(this.scratchVec, 1 - Math.exp(-16 * dt));
       this.camera.position.copy(this.camPos);
 
       if (screenShakeEnabled && this.trauma > 0.02) {
-        const shake = this.trauma * this.trauma * 0.18;
+        const shake = this.trauma * this.trauma * 0.14;
         this.camera.position.x += (Math.random() - 0.5) * shake;
         this.camera.position.y += (Math.random() - 0.5) * shake;
       }
@@ -511,39 +624,59 @@ export class Battle3DController {
       this.camera.lookAt(this.camLookTarget);
       this.camera.rotation.z += dashTilt;
 
-      // Animate First-Person Hands & Weapon
+      // Animate First-Person Hands & Weapon (natural breathing + combat swing arc)
       const swingNorm =
         anim.swingTimer > 0 && anim.swingDuration > 0
           ? 1 - anim.swingTimer / anim.swingDuration
           : 0;
       const swingImpulse = Math.sin(swingNorm * Math.PI);
-      const idleBob = Math.sin(elapsedSec * 2.8) * 0.015;
+      const idleBob = Math.sin(elapsedSec * 2.5) * 0.012;
+      const idleSway = Math.cos(elapsedSec * 1.6) * 0.008;
 
       this.handsRig.leftHand.position.set(
-        -0.4 - swingImpulse * 0.05,
-        -0.31 + idleBob,
-        -0.55 - swingImpulse * 0.08
+        -0.46 + idleSway - swingImpulse * 0.05,
+        -0.37 + idleBob,
+        -0.5 - swingImpulse * 0.08
       );
       this.handsRig.rightHand.position.set(
-        0.4 - (heroClass === 'swordsman' ? swingImpulse * 0.24 : 0),
-        -0.31 + idleBob + (heroClass === 'mage' ? swingImpulse * 0.08 : 0),
-        -0.55 - swingImpulse * 0.16
+        0.54 - idleSway - (heroClass === 'swordsman' ? swingImpulse * 0.24 : 0),
+        -0.39 + idleBob + (heroClass === 'mage' ? swingImpulse * 0.08 : 0),
+        -0.52 - swingImpulse * 0.16
       );
+
+      if (this.handsRig.leftSigilRing) {
+        this.handsRig.leftSigilRing.rotation.z += dt * (2.2 + swingImpulse * 8);
+      }
 
       if (heroClass === 'swordsman') {
         const isWhirl = anim.activeSkillSlot === 'skill3';
+        const isThrust = anim.activeSkillSlot === 'skill2';
         this.handsRig.weaponGroup.rotation.set(
-          -0.46 - swingImpulse * 1.15,
-          0.24 + (isWhirl ? swingNorm * Math.PI * 2 : swingImpulse * 0.55),
-          0.34 + swingImpulse * 0.85
+          -0.76 - swingImpulse * (isThrust ? 0.55 : 1.05),
+          -0.2 + (isWhirl ? swingNorm * Math.PI * 2 : swingImpulse * 0.72),
+          0.16 + swingImpulse * 0.92
         );
+        if (anim.swingTimer > 0) {
+          this.slashArcMesh.visible = true;
+          const arcMat = this.slashArcMesh.material as THREE.MeshBasicMaterial;
+          arcMat.color.setHex(
+            isWhirl ? 0xf59e0b : isThrust ? 0xfb923c : 0x38bdf8
+          );
+          arcMat.opacity = swingImpulse * 0.96;
+          this.slashArcMesh.rotation.z = -1.15 + swingNorm * (isWhirl ? Math.PI * 2.3 : 2.15);
+          this.slashArcMesh.scale.setScalar(isWhirl ? 1.28 : 0.95 + swingNorm * 0.25);
+        } else {
+          this.slashArcMesh.visible = false;
+        }
       } else if (heroClass === 'archer') {
-        this.handsRig.weaponGroup.rotation.set(0, 0, swingImpulse * 0.12);
-        this.handsRig.weaponGroup.position.z = -0.2 + swingImpulse * 0.08;
+        this.slashArcMesh.visible = false;
+        this.handsRig.weaponGroup.rotation.set(0, 0, swingImpulse * 0.14);
+        this.handsRig.weaponGroup.position.z = -0.195 + swingImpulse * 0.08;
       } else {
-        this.handsRig.weaponGroup.rotation.set(-0.32 - swingImpulse * 0.45, 0.12, 0.15);
+        this.slashArcMesh.visible = false;
+        this.handsRig.weaponGroup.rotation.set(-0.42 - swingImpulse * 0.45, 0.22, 0.24);
         if (this.handsRig.orbMesh) {
-          this.handsRig.orbMesh.rotation.y += dt * (2.5 + swingImpulse * 10);
+          this.handsRig.orbMesh.rotation.y += dt * (2.8 + swingImpulse * 10);
           this.handsRig.orbMesh.scale.setScalar(1 + swingImpulse * 0.35);
         }
       }

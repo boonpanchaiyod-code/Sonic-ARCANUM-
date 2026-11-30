@@ -3,6 +3,8 @@ import { ArrowLeft, Compass, Lock, Sparkles } from 'lucide-react';
 import { REGIONS, STAGES } from '../game/data';
 import type { SaveData } from '../game/types';
 import worldMapKingdom from '../assets/images/world_map_kingdom_1795998759508.jpg';
+import mushroomForestVista from '../assets/images/mushroom_forest_vista_1795998760520.jpg';
+import iceTowerVista from '../assets/images/ice_tower_vista_1796035288882.jpg';
 
 interface WorldMapScreenProps {
   save: SaveData;
@@ -152,6 +154,19 @@ export function WorldMapScreen({
           className="lg:col-span-5 arcanum-panel rounded-xl p-5 flex flex-col justify-between gap-4"
         >
           <div>
+            <div className="relative h-32 sm:h-36 w-full rounded-lg overflow-hidden border border-amber-400/45 mb-4 bg-[#081330]">
+              <img
+                src={selectedRegion.id === 'ice-tower' ? iceTowerVista : mushroomForestVista}
+                alt={selectedRegion.name}
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover ${!selectedRegion.unlocked ? 'grayscale-[30%] opacity-85' : ''}`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070F27] via-transparent to-transparent" />
+              <div className="absolute bottom-2 left-3 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+                {selectedRegion.unlocked ? 'Expedition Active' : 'Sealed Future Region'}
+              </div>
+            </div>
+
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-emerald-300">

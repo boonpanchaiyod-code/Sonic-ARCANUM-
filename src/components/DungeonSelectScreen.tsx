@@ -4,6 +4,7 @@ import { REGIONS, STAGES } from '../game/data';
 import { canEnterStage } from '../game/rules';
 import type { SaveData, StageDifficulty } from '../game/types';
 import mushroomForestVista from '../assets/images/mushroom_forest_vista_1795998760520.jpg';
+import bossForestGuardian from '../assets/images/boss_forest_guardian_1796035288861.jpg';
 
 interface DungeonSelectScreenProps {
   save: SaveData;
@@ -132,12 +133,13 @@ export function DungeonSelectScreen({
         <section className="lg:col-span-7 arcanum-panel rounded-xl p-5 flex flex-col justify-between gap-4">
           <div>
             {!vistaFailed && (
-              <div className="relative h-32 sm:h-36 w-full rounded-lg overflow-hidden border border-amber-400/45 mb-4 bg-[#081330]">
+              <div className="relative h-32 sm:h-40 w-full rounded-lg overflow-hidden border border-amber-400/45 mb-4 bg-[#081330]">
                 <img
-                  src={mushroomForestVista}
+                  src={selectedStage.bossId ? bossForestGuardian : mushroomForestVista}
                   alt={selectedStage.name}
+                  referrerPolicy="no-referrer"
                   onError={() => setVistaFailed(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070F27] via-transparent to-transparent" />
               </div>

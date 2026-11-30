@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { Volume2, VolumeX, Settings, BookOpen, RotateCcw, Play } from 'lucide-react';
+import { Volume2, VolumeX, Settings, BookOpen, RotateCcw, Play, Wand2 } from 'lucide-react';
 import { SonicArcanumLogo } from './HeroArt';
 import { buildMushroomForestEnvironment } from '../game/threeModels';
 import { createProceduralTextureSet, detectSoftwareWebGL, scheduleAfterDraw } from '../game/threeTextures';
@@ -11,6 +11,7 @@ interface TitleScreenProps {
   save: SaveData;
   onStartNew: () => void;
   onContinue: () => void;
+  onOpenFactory: () => void;
   onUpdateSettings: (patch: Partial<SaveData['settings']>) => void;
   onResetSave: () => void;
 }
@@ -19,6 +20,7 @@ export function TitleScreen({
   save,
   onStartNew,
   onContinue,
+  onOpenFactory,
   onUpdateSettings,
   onResetSave,
 }: TitleScreenProps) {
@@ -42,7 +44,7 @@ export function TitleScreen({
       powerPreference: 'high-performance',
     });
     const isSoftwareGl = isHeadlessOrSw || detectSoftwareWebGL(renderer.getContext());
-    renderer.setPixelRatio(isSoftwareGl ? 0.85 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 0.62 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -55,21 +57,21 @@ export function TitleScreen({
     renderer.domElement.dataset.testid = 'title-canvas';
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x7dd3fc);
-    scene.fog = new THREE.FogExp2(0x7dd3fc, 0.02);
+    scene.background = new THREE.Color(0xa5d8ff);
+    scene.fog = new THREE.FogExp2(0xa5d8ff, 0.0145);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
     pmrem.dispose();
 
-    const camera = new THREE.PerspectiveCamera(56, width / height, 0.1, 80);
-    const hemi = new THREE.HemisphereLight(0xbae6fd, 0x166534, 1.05);
-    const sun = new THREE.DirectionalLight(0xfffbeb, 1.75);
-    sun.position.set(7, 12, 8);
+    const camera = new THREE.PerspectiveCamera(58, width / height, 0.1, 90);
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x166534, 1.15);
+    const sun = new THREE.DirectionalLight(0xfff4d6, 1.95);
+    sun.position.set(-8, 16, 10);
     scene.add(hemi, sun);
 
-    const textures = createProceduralTextureSet();
+    const textures = createProceduralTextureSet(renderer.capabilities.getMaxAnisotropy());
     const env = buildMushroomForestEnvironment('forest', textures, isSoftwareGl);
     scene.add(env.group);
 
@@ -82,14 +84,18 @@ export function TitleScreen({
       if (disposed) return;
       if (!document.hidden) {
         t += isSoftwareGl ? 0.14 : 0.016;
-        camera.position.set(Math.sin(t * 0.25) * 1.4, 2.3 + Math.sin(t * 0.4) * 0.15, 5.2);
-        camera.lookAt(0, 1.6, -10.5);
+        camera.position.set(Math.sin(t * 0.25) * 1.4, 2.2 + Math.sin(t * 0.4) * 0.14, 5.2);
+        camera.lookAt(0, 1.65, -10.5);
         env.spores.rotation.y = t * 0.05;
+        for (let i = 0; i < env.sunBeams.length; i++) {
+          (env.sunBeams[i].material as THREE.MeshBasicMaterial).opacity =
+            0.16 + Math.sin(t * 0.9 + i * 1.1) * 0.05;
+        }
         renderer.render(scene, camera);
       }
 
       if (isSoftwareGl) {
-        timerId = scheduleAfterDraw(renderer.getContext(), 220, renderFrame);
+        timerId = scheduleAfterDraw(renderer.getContext(), 420, renderFrame);
       } else {
         rafId = requestAnimationFrame(renderFrame);
       }
@@ -158,19 +164,19 @@ export function TitleScreen({
       <div className="absolute inset-0 bg-gradient-to-b from-[#081942]/45 via-transparent to-[#06112B]/80 pointer-events-none" />
 
       {/* Upper Crest Region */}
-      <div className="relative z-10 mt-2 sm:mt-6 animate-float-slow">
+      <div className="relative z-10 mt-2 sm:mt-4 animate-float-slow">
         <SonicArcanumLogo size="lg" subtitle="MUSHROOM FOREST EDITION" />
       </div>
 
       {/* Primary Action Cluster */}
-      <div className="relative z-10 flex flex-col items-center gap-3 w-full max-w-xs mb-2">
+      <div className="relative z-10 arcanum-panel rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-3 w-full max-w-xs mb-2">
         {save.hasStarted ? (
           <>
             <button
               type="button"
               data-start="true"
               onClick={onContinue}
-              className="arcanum-btn-gold w-full py-3.5 px-6 rounded-lg font-display font-bold text-lg tracking-wider uppercase flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+              className="arcanum-btn-gold w-full py-3.5 px-6 rounded-lg font-display font-bold text-base sm:text-lg tracking-wider uppercase flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <Play className="w-5 h-5 fill-current" aria-hidden="true" />
               Continue Adventure
@@ -195,11 +201,11 @@ export function TitleScreen({
           </button>
         )}
 
-        <div className="grid grid-cols-2 gap-3 w-full">
+        <div className="grid grid-cols-2 gap-2.5 w-full">
           <button
             type="button"
             onClick={() => setModal('settings')}
-            className="arcanum-btn-blue py-2.5 px-4 rounded-lg text-sm font-medium flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="arcanum-btn-blue py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Settings className="w-4 h-4" aria-hidden="true" />
             Settings
@@ -207,16 +213,25 @@ export function TitleScreen({
           <button
             type="button"
             onClick={() => setModal('credits')}
-            className="arcanum-btn-blue py-2.5 px-4 rounded-lg text-sm font-medium flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="arcanum-btn-blue py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <BookOpen className="w-4 h-4" aria-hidden="true" />
             Lore & Controls
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={onOpenFactory}
+          className="arcanum-btn-blue w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm font-semibold border-amber-400/55 text-amber-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+        >
+          <Wand2 className="w-4 h-4 text-amber-300" aria-hidden="true" />
+          AI Character Factory
+        </button>
       </div>
 
       {/* Bottom Control Hint Line */}
-      <footer className="relative z-10 text-center text-xs sm:text-sm text-sky-100/85 tracking-wide">
+      <footer className="relative z-10 px-3 py-1 rounded-lg bg-[#060D21]/75 text-center text-xs text-sky-100/90 tracking-wide">
         WASD Move · Space Attack · Q / E / F / R Skills · Shift 4-Way Dash · Esc Pause
       </footer>
 
