@@ -1,0 +1,2224 @@
+พี่ริว ผมแนะนำว่า อย่าเพิ่งกดเริ่มสร้างทันทีครับ ให้เขาปรับแผนอีกหนึ่งรอบก่อน เพราะแผนที่เขาส่งมาถือว่าดีมาก แต่ยังมีบางจุดที่ไม่ตรงกับเกมที่เราตกลงกันไว้
+
+ผมตรวจแล้วมี 4 จุดสำคัญ
+
+
+รายการ
+ความเห็น
+
+Title Screen
+ถูกต้อง
+
+ตัวละคร 6 แบบ
+ถูกต้อง
+
+สเตตัสและสกิล
+ถูกต้อง
+
+Mushroom Forest
+ถูกต้อง แต่ต้องเพิ่มรายละเอียดมอนสเตอร์และบอส
+
+ระบบยิงแบบ FPS
+ต้องปรับเป็นระบบโจมตีด้วยอาวุธ
+
+Ultimate
+ต้องเพิ่มคัตซีนตัวละครจิบิ
+
+ระบบ Dash
+ต้องเพิ่มการหลบหน้า หลัง ซ้าย ขวา
+
+
+
+จุดที่สำคัญที่สุด: เราใช้เทมเพลต FPS เป็นพื้นฐานได้ แต่เราไม่ได้กำลังสร้างเกมยิงปืนครับ เรากำลังสร้างเกมแฟนตาซีที่เห็นมือและอาวุธในมุมมองบุคคลที่หนึ่ง
+
+ข้อความที่ผมแนะนำให้ส่งกลับ Gemini
+
+ผมจัดคำสั่งให้เขาปรับแผนก่อนเริ่มสร้างจริงแล้วครับ
+
+The plan is mostly approved, but please revise the technical implementation before starting the actual project.
+
+IMPORTANT GAMEPLAY REQUIREMENTS:
+
+1. FIRST-PERSON WEAPON COMBAT
+• Keep the first-person camera perspective.
+• Show the player's hands and equipped weapon in the foreground.
+• Swordsman uses a sword.
+• Archer uses a bow.
+• Mage uses a magic staff or magical hands.
+• Do not make this a traditional gun-shooter game.
+• You may reuse the FPS template's camera, raycasting, input, cooldown, and hit-detection systems, but adapt them into fantasy weapon combat.
+
+2. MOVEMENT AND DODGE
+• Add forward movement and directional movement.
+• Add Dash/Dodge in forward, backward, left, and right directions.
+• Support touch controls for mobile.
+• Preserve a compact fantasy combat arena.
+
+3. CHIBI ULTIMATE CINEMATIC
+• Normal gameplay uses first-person hands and weapons.
+• When Ultimate is activated, temporarily switch to a cinematic camera.
+• Show the selected hero as a full-body classic-style Chibi character.
+• Play the character's unique Ultimate animation.
+• Return to first-person gameplay after the cinematic.
+• Each of the three classes must have its own Ultimate identity.
+
+4. CHARACTER PROFILE
+• Keep all six character combinations.
+• Preserve the approved stats and five skills per class.
+• Character Selection and Character Profile should be separate logical screens.
+• Preserve the selected class and gender when transitioning between screens.
+
+5. MUSHROOM FOREST
+• Preserve the original classic map identity.
+• Use stylized modern mushroom forest visuals.
+• Keep the original-style mushroom monsters.
+• Add the giant tree boss as the stage boss.
+• Include a simple glowing magical portal to connect stage sections.
+• Do not invent unrelated environments.
+
+6. DEVELOPMENT RULES
+• Keep the portrait 9:16 mobile layout.
+• Do not add multiplayer or server systems.
+• Do not add voice recognition or voice-based combat.
+• Keep the graphics lightweight and optimized.
+• Reuse existing template systems wherever practical.
+
+Before implementation, show me the revised scene structure, gameplay architecture, control layout, and Ultimate cinematic workflow.
+
+Do not start building yet. Wait for my approval of the revised plan.
+
+หลังจากส่งคำสั่งนี้
+
+เราจะทำตามลำดับนี้ครับ
+
+• ให้ Gemini ปรับแผน
+
+• ตรวจว่าเข้าใจ First-Person Weapon Combat หรือไม่
+
+• ตรวจระบบคัตซีนจิบิ
+
+• ตรวจหน้า Character Selection และ Profile
+
+• เมื่อถูกต้องแล้ว ค่อยอนุมัติสร้างโปรเจกต์จริง
+
+ผมอยากให้เราทำให้ถูกตั้งแต่โครงสร้างแรกครับ เพราะถ้าเริ่มสร้างด้วยระบบยิงปืนแล้วค่อยเปลี่ยนเป็นระบบนักดาบ นักธนู และนักเวททีหลัง อาจต้องรื้อระบบควบคุมและการต่อสู้หลายส่วน
+
+รอให้ Gemini ส่งแผนฉบับแก้ไขกลับมาก่อน แล้วพี่ส่งมาให้ผมตรวจได้เลยครับ
+
+อ๋อ เข้าใจแล้วครับ! งั้นเราเปลี่ยนวิธีทำงานเป็น ส่งคำสั่งพร้อมโค้ดให้ Gemini ในชุดเดียวเลย ไม่ต้องเสียโควต้าสร้างภาพทุกขั้นตอน
+
+ส่วนภาพที่เคยทำช่วงแรก ๆ เราใช้เป็นภาพอ้างอิงประกอบได้ ไม่ต้องสร้างใหม่ทุกครั้งครับ
+
+ผมจะจัดให้แต่ละขั้นมี 3 ส่วน:
+
+• คำสั่งให้ Gemini — บอกว่าต้องทำอะไร
+
+• โค้ดจริง — ให้ Gemini นำไปต่อยอดในโปรเจกต์
+
+• เงื่อนไขตรวจสอบ — ป้องกันไม่ให้ระบบเดิมเสียหาย
+
+สำหรับ STEP 05 ผมจัดเป็นชุดคำสั่งพร้อมโค้ด Kotlin Compose เบื้องต้นให้เลย
+
+SONIC ARCANUM — STEP 05: MAIN LOBBY
+IMPLEMENTATION PACKAGE — CODE FIRST
+
+You are the Lead Android Developer and Game UI Engineer.
+
+Continue the existing SONIC ARCANUM project. Do not reset the project or delete existing work.
+
+TARGET:
+• Android
+• Kotlin
+• Jetpack Compose
+• Portrait 9:16
+• Stylized 3D fantasy game interface
+• Blue and gold visual identity
+
+IMPORTANT:
+Reuse the existing Hero, HeroClass, HeroGender, and character-selection data models from previous steps if they already exist. Do not create conflicting duplicate classes.
+
+==================================================
+1. MAIN LOBBY SCREEN
+==================================================
+
+Create a MainLobbyScreen with:
+
+• Character portrait
+• Character name
+• Character level
+• EXP progress
+• Gold counter
+• Crystal counter
+• Character showcase area
+• Main navigation menu
+
+Navigation buttons:
+• ADVENTURE
+• CHARACTER
+• SKILLS
+• INVENTORY
+• SHOP
+• SETTINGS
+
+ADVENTURE opens World Map.
+CHARACTER opens Character Management.
+SKILLS opens Skill Management.
+INVENTORY opens Inventory.
+SHOP opens Shop.
+SETTINGS opens Settings.
+
+For unfinished screens, create safe placeholder destinations rather than broken navigation.
+
+==================================================
+2. KOTLIN COMPOSE IMPLEMENTATION
+
+Create MainLobbyScreen.kt
+
+Use this implementation as a starting point. Adapt the Hero model and navigation callbacks to the actual existing project.
+
+kotlin
+@Composable
+fun MainLobbyScreen(
+    heroName: String,
+    heroLevel: Int,
+    expProgress: Float,
+    gold: Int,
+    crystals: Int,
+    onAdventure: () -> Unit,
+    onCharacter: () -> Unit,
+    onSkills: () -> Unit,
+    onInventory: () -> Unit,
+    onShop: () -> Unit,
+    onSettings: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF101B35))
+            .padding(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    text = heroName,
+                    color = Color.White,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "LEVEL $`heroLevel",
+                    color = Color(0xFFFFD36A),
+                    fontSize = 13.sp
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                Text("GOLD: `$gold", color = Color(0xFFFFD36A))
+                Text("CRYSTAL: $crystals", color = Color.Cyan)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LinearProgressIndicator(
+            progress = { expProgress.coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth(),
+            color = Color(0xFFFFD36A),
+            trackColor = Color(0xFF354563)
+        )
+
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(vertical = 16.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFF1B3150)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "HERO SHOWCASE",
+                color = Color(0xFFFFD36A),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Button(
+            onClick = onAdventure,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(58.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFB78335)
+            )
+        ) {
+            Text(
+                "ADVENTURE",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        val menuItems = listOf(
+            "CHARACTER" to onCharacter,
+            "SKILLS" to onSkills,
+            "INVENTORY" to onInventory,
+            "SHOP" to onShop,
+            "SETTINGS" to onSettings
+        )
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            menuItems.chunked(2).forEach { rowItems ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    rowItems.forEach { (label, action) ->
+                        OutlinedButton(
+                            onClick = action,
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text(label, fontSize = 11.sp)
+                        }
+                    }
+                    if (rowItems.size == 1) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+==================================================
+3. DESIGN REQUIREMENTS
+
+The code above is a functional UI starting point, not the final visual design.
+
+Improve it using the project's existing assets and components:
+• Fantasy background
+• Character artwork or 3D character preview
+• Blue-and-gold frames
+• Decorative fantasy buttons
+• Consistent typography
+• Proper spacing for mobile screens
+
+Do not replace existing approved artwork with unrelated generated assets.
+
+==================================================
+4. INTEGRATION
+
+• Inspect existing project structure first.
+• Connect the lobby to the existing character-selection data.
+• Preserve selected hero class and gender.
+• Connect ADVENTURE to World Map.
+• Keep all navigation callbacks functional.
+• Add placeholder screens only when necessary.
+• Avoid duplicate models and conflicting navigation systems.
+
+==================================================
+5. BUILD VALIDATION
+
+After implementation:
+1. Build the Android project.
+2. Fix Kotlin and Compose compilation errors.
+3. Verify portrait layout.
+4. Test every navigation button.
+5. Confirm previous screens still work.
+
+REPORT:
+• Files created
+• Files modified
+• Existing components reused
+• Build result
+• Remaining issues
+
+Do not claim the build succeeded unless it was actually tested.
+
+เรื่องภาพเก่าที่พี่เคยทำไว้: ถ้ายังมีภาพอยู่ในแชทเดิม สามารถส่งภาพนั้นให้ Gemini เป็น Reference ได้เลยครับ ไม่ต้องสร้างใหม่
+
+และต่อจากนี้ผมจะเน้นส่งเป็นแพ็กเกจคำสั่ง + โค้ดให้ครบ เพื่อประหยัดโควต้าและลดการทำงานซ้ำครับ
+
+ไปต่อครับ! ตอนนี้เข้าสู่ STEP 06 — WORLD MAP (แผนที่โลก) ต่อจาก Main Lobby โดยตรง
+
+ขั้นนี้จะเป็นระบบเลือกพื้นที่ผจญภัย ก่อนเข้าสู่ Dungeon Selection
+
+STEP 06 — WORLD MAP
+
+1. รูปแบบหน้าจอ
+
+
+
+
+องค์ประกอบหลัก:
+
+• แผนที่โลกเป็นพื้นที่หลักของหน้าจอ
+
+• จุดเลือกด่านเป็นสัญลักษณ์บนแผนที่
+
+• เส้นทางเชื่อมต่อระหว่างพื้นที่
+
+• พื้นที่ที่ปลดล็อกแล้วกดเข้าได้
+
+• พื้นที่ที่ยังไม่ปลดล็อกแสดงสถานะล็อก
+
+• ปุ่ม BACK กลับ Main Lobby
+
+2. พื้นที่เริ่มต้น
+
+
+ลำดับ
+พื้นที่
+สถานะ
+
+01
+Mushroom Forest
+
+
+02
+Ice Tower
+
+
+03
+พื้นที่ถัดไป
+รอข้อมูลต้นฉบับ
+
+
+
+ยังไม่กำหนดชื่อพื้นที่อื่นเอง เพื่อรักษาลำดับแผนที่จากเกมต้นฉบับ
+
+3. โค้ด Kotlin Compose
+
+SONIC ARCANUM — STEP 06
+WORLD MAP IMPLEMENTATION
+
+Continue the existing SONIC ARCANUM project from STEP 05 MAIN LOBBY.
+
+DO NOT create a new project.
+DO NOT delete or overwrite previous screens.
+Inspect existing navigation and integrate this screen into the current architecture.
+
+TECHNOLOGY:
+• Kotlin
+• Jetpack Compose
+• Android
+• Portrait 9:16
+
+A. WORLD MAP DATA
+
+Create WorldRegion.kt
+
+kotlin
+data class WorldRegion(
+    val id: Int,
+    val name: String,
+    val description: String,
+    val unlocked: Boolean
+)
+
+val worldRegions = listOf(
+    WorldRegion(
+        id = 1,
+        name = "MUSHROOM FOREST",
+        description = "The first adventure area",
+        unlocked = true
+    ),
+    WorldRegion(
+        id = 2,
+        name = "ICE TOWER",
+        description = "A frozen region",
+        unlocked = false
+    )
+)
+
+
+B. WORLD MAP SCREEN
+
+Create WorldMapScreen.kt
+
+kotlin
+@Composable
+fun WorldMapScreen(
+    regions: List<WorldRegion> = worldRegions,
+    onBack: () -> Unit,
+    onRegionSelected: (WorldRegion) -> Unit
+) {
+    var selectedRegion by remember {
+        mutableStateOf(regions.firstOrNull { it.unlocked })
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF101B35))
+            .padding(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onBack) {
+                Text("BACK", color = Color.White)
+            }
+
+            Text(
+                "WORLD MAP",
+                color = Color(0xFFFFD36A),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.width(48.dp))
+        }
+
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(vertical = 12.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(Color(0xFF1B3150)),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(36.dp)
+            ) {
+                regions.forEach { region ->
+                    val isSelected = selectedRegion?.id == region.id
+
+                    Button(
+                        onClick = {
+                            if (region.unlocked) {
+                                selectedRegion = region
+                            }
+                        },
+                        enabled = region.unlocked,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isSelected)
+                                Color(0xFFB78335)
+                            else
+                                Color(0xFF354563),
+                            disabledContainerColor = Color(0xFF26334A)
+                        )
+                    ) {
+                        Text(
+                            text = if (region.unlocked)
+                                region.name
+                            else
+                                "LOCKED",
+                            color = Color.White
+                        )
+                    }
+                }
+            }
+        }
+
+        selectedRegion?.let { region ->
+            Text(
+                text = region.name,
+                color = Color(0xFFFFD36A),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                text = region.description,
+                color = Color.White
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = { onRegionSelected(region) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFB78335)
+                )
+            ) {
+                Text("ENTER AREA")
+            }
+        }
+    }
+}
+
+
+C. NAVIGATION INTEGRATION
+
+Connect:
+Main Lobby → World Map → Dungeon Selection
+
+When BACK is pressed:
+World Map → Main Lobby
+
+When ENTER AREA is pressed:
+• Pass the selected region to Dungeon Selection.
+• Do not directly start combat.
+• Preserve the selected character.
+
+D. DESIGN IMPROVEMENT
+
+The code is a functional starting point.
+
+Improve the map presentation with:
+• Fantasy world map artwork.
+• Mushroom Forest as the first unlocked region.
+• Ice Tower as a locked region.
+• Glowing gold path connecting regions.
+• Distinct region markers.
+• Blue-and-gold UI identity.
+• Portrait 9:16 layout.
+
+Use existing approved artwork where available.
+
+E. VALIDATION
+
+• Build the project.
+• Fix compilation errors.
+• Test region selection.
+• Test locked regions.
+• Test BACK navigation.
+• Test ENTER AREA navigation.
+• Confirm STEP 01–05 still work.
+
+Report all created and modified files and actual build status.
+
+Do not claim successful testing unless it was actually performed.
+
+4. การเชื่อมต่อระบบ
+
+MAIN LOBBY
+
+STEP 05
+
+WORLD MAP
+
+STEP 06 — ขั้นนี้
+
+DUNGEON SELECTION
+
+STEP 07 — ขั้นถัดไป
+
+สถานะ: นี่คือชุดคำสั่งและโค้ดร่างสำหรับ STEP 06 ยังต้องให้ Gemini นำไปผสานและทดสอบกับโปรเจกต์จริงก่อน
+
+เมื่อพร้อมแล้วพิมพ์ ต่อไป เราจะทำ STEP 07 — DUNGEON SELECTION ครับ
+
+18
+
+18
+
+18
+
+ไปต่อครับ! ตอนนี้เข้าสู่ STEP 07 — DUNGEON SELECTION หน้าสำหรับเลือกดันเจียนภายในพื้นที่ที่เลือกจาก World Map
+
+ขั้นนี้จะเชื่อมจาก STEP 06 โดยตรง และยังไม่เริ่มการต่อสู้จนกว่าผู้เล่นจะกดเข้า Dungeon
+
+STEP 07 — DUNGEON SELECTION
+
+1. รูปแบบหน้าจอ
+
+
+
+
+หน้าจอแบ่งเป็น 4 ส่วน:
+
+• ด้านบน — ชื่อพื้นที่และปุ่มย้อนกลับ
+
+• ตรงกลาง — รายการดันเจียนที่เลือกได้
+
+• รายละเอียด — ภาพตัวอย่าง มอนสเตอร์ และบอส
+
+• ด้านล่าง — ปุ่ม ENTER DUNGEON
+
+2. ข้อมูลดันเจียนเริ่มต้น
+
+
+Dungeon
+ระดับ
+สถานะ
+
+Mushroom Forest — Stage 01
+Normal
+
+
+Mushroom Forest — Stage 02
+Normal
+
+
+Mushroom Forest — Boss Stage
+Boss
+
+
+
+
+เป็นข้อมูลตัวอย่างสำหรับสร้างระบบก่อน ยังไม่ใช่การยืนยันลำดับด่านทั้งหมดของเกมต้นฉบับ
+
+3. ชุดคำสั่งและโค้ดสำหรับ Gemini
+
+SONIC ARCANUM — STEP 07
+DUNGEON SELECTION IMPLEMENTATION
+
+Continue the existing SONIC ARCANUM project from STEP 06 WORLD MAP.
+
+IMPORTANT:
+• Do not reset the project.
+• Preserve STEP 01–06.
+• Inspect existing project architecture before editing.
+• Reuse existing navigation and data models.
+• Do not create duplicate classes.
+
+TECHNOLOGY:
+Kotlin, Jetpack Compose, Android, portrait 9:16.
+
+==================================================
+A. DUNGEON DATA MODEL
+
+Create DungeonInfo.kt
+
+kotlin
+data class DungeonInfo(
+    val id: Int,
+    val regionId: Int,
+    val name: String,
+    val difficulty: String,
+    val description: String,
+    val recommendedLevel: Int,
+    val unlocked: Boolean,
+    val isBossStage: Boolean
+)
+
+val mushroomForestDungeons = listOf(
+    DungeonInfo(
+        id = 1,
+        regionId = 1,
+        name = "MUSHROOM FOREST - STAGE 01",
+        difficulty = "NORMAL",
+        description = "Explore the mysterious mushroom forest.",
+        recommendedLevel = 1,
+        unlocked = true,
+        isBossStage = false
+    ),
+    DungeonInfo(
+        id = 2,
+        regionId = 1,
+        name = "MUSHROOM FOREST - STAGE 02",
+        difficulty = "NORMAL",
+        description = "Continue deeper into the forest.",
+        recommendedLevel = 2,
+        unlocked = false,
+        isBossStage = false
+    ),
+    DungeonInfo(
+        id = 3,
+        regionId = 1,
+        name = "MUSHROOM FOREST - BOSS",
+        difficulty = "BOSS",
+        description = "Face the forest guardian.",
+        recommendedLevel = 3,
+        unlocked = false,
+        isBossStage = true
+    )
+)
+
+
+==================================================
+B. DUNGEON SELECTION SCREEN
+
+Create DungeonSelectionScreen.kt
+
+kotlin
+@Composable
+fun DungeonSelectionScreen(
+    regionName: String,
+    dungeons: List<DungeonInfo>,
+    onBack: () -> Unit,
+    onEnterDungeon: (DungeonInfo) -> Unit
+) {
+    var selectedDungeon by remember {
+        mutableStateOf(dungeons.firstOrNull { it.unlocked })
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF101B35))
+            .padding(14.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onBack) {
+                Text("BACK", color = Color.White)
+            }
+
+            Text(
+                "DUNGEON",
+                color = Color(0xFFFFD36A),
+                fontSize = 21.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Text(
+            regionName,
+            color = Color(0xFFFFD36A),
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(dungeons, key = { it.id }) { dungeon ->
+                val selected = selectedDungeon?.id == dungeon.id
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected)
+                            Color(0xFF354563)
+                        else
+                            Color(0xFF1B3150)
+                    ),
+                    onClick = {
+                        if (dungeon.unlocked) {
+                            selectedDungeon = dungeon
+                        }
+                    }
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            dungeon.name,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            dungeon.difficulty,
+                            color = Color(0xFFFFD36A)
+                        )
+
+                        Text(
+                            if (dungeon.unlocked)
+                                "RECOMMENDED LEVEL: ${dungeon.recommendedLevel}"
+                            else
+                                "LOCKED",
+                            color = Color.LightGray
+                        )
+                    }
+                }
+            }
+        }
+
+        selectedDungeon?.let { dungeon ->
+            Text(
+                dungeon.description,
+                color = Color.White
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Button(
+                onClick = { onEnterDungeon(dungeon) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFB78335)
+                )
+            ) {
+                Text(
+                    "ENTER DUNGEON",
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
+
+
+==================================================
+C. NAVIGATION
+
+Connect the screens:
+
+MAIN LOBBY
+→ WORLD MAP
+→ DUNGEON SELECTION
+→ STAGE LOADING
+
+When a player selects a region:
+• Pass its region ID and name to Dungeon Selection.
+• Load only the dungeons belonging to that region.
+
+When the player selects a dungeon:
+• Verify it is unlocked.
+• Preserve selected hero class and gender.
+• Pass the dungeon ID to Stage Loading.
+
+BACK navigation:
+Dungeon Selection → World Map.
+
+Do not start combat directly from this screen.
+
+==================================================
+D. VISUAL REQUIREMENTS
+
+• Portrait 9:16.
+• Blue-and-gold fantasy UI.
+• Large dungeon preview area.
+• Dungeon cards with distinct visual identities.
+• Locked stages must look visibly locked.
+• Boss stage should have a distinctive boss emblem.
+• Use approved project artwork where available.
+• Do not replace existing artwork with unrelated assets.
+
+==================================================
+E. VALIDATION
+
+1. Build the Android project.
+2. Test dungeon selection.
+3. Test locked dungeon behavior.
+4. Test BACK navigation.
+5. Test ENTER DUNGEON navigation.
+6. Confirm STEP 01–06 remain functional.
+
+Report:
+• Files created.
+• Files modified.
+• Navigation integration.
+• Build result.
+• Remaining issues.
+
+Do not claim successful testing unless it was actually performed.
+
+4. ลำดับการเดินทางของเกม
+
+STEP 05 — MAIN LOBBY
+
+STEP 06 — WORLD MAP
+
+STEP 07 — DUNGEON SELECTION
+
+STEP 08 — STAGE LOADING
+
+ขั้นถัดไป
+
+สถานะ: STEP 07 มีโค้ดตั้งต้นและคำสั่งสำหรับนำไปผสานในโปรเจกต์เดิม ยังไม่ได้ยืนยันผล Build จริง
+
+พิมพ์ ต่อไป แล้วเราจะทำ STEP 08 — STAGE LOADING หน้าก่อนเข้าสู่สนามต่อสู้ครับ
+
+ไปต่อครับ! ตอนนี้เข้าสู่ STEP 08 — STAGE LOADING หน้าระหว่างเตรียมเข้าสู่สนามต่อสู้
+
+ขั้นนี้จะรับข้อมูลจาก STEP 07 แล้วโหลดฉาก ด่าน ตัวละคร และมอนสเตอร์ให้พร้อมก่อนเริ่มเล่นจริง
+
+STEP 08 — STAGE LOADING
+
+1. รูปแบบหน้าจอ
+
+
+
+
+
+
+
+
+
+
+
+
+
+องค์ประกอบหน้าจอ:
+
+• ภาพพื้นหลังของด่านที่กำลังโหลด
+
+• ชื่อพื้นที่และชื่อ Stage
+
+• ภาพตัวละครที่ผู้เล่นเลือก
+
+• แถบ Loading Progress
+
+• ข้อความคำแนะนำการเล่น
+
+• เมื่อโหลดครบให้เข้าสู่ Combat Stage
+
+2. ชุดคำสั่งพร้อมโค้ดสำหรับ Gemini
+
+SONIC ARCANUM — STEP 08
+STAGE LOADING IMPLEMENTATION
+
+You are continuing the existing SONIC ARCANUM Android game project.
+
+Continue directly from STEP 07 DUNGEON SELECTION.
+
+CRITICAL:
+• Do not create a new project.
+• Preserve STEP 01–07.
+• Inspect the existing project before editing.
+• Reuse existing navigation and data models.
+• Do not duplicate Hero, HeroClass, HeroGender, WorldRegion, or DungeonInfo.
+• Do not replace approved visual assets with unrelated artwork.
+
+TECHNOLOGY:
+• Kotlin
+• Jetpack Compose
+• Android
+• Portrait 9:16
+
+==================================================
+A. LOADING SCREEN REQUIREMENTS
+
+Create StageLoadingScreen.kt.
+
+Display:
+1. Selected dungeon background artwork.
+2. Region name.
+3. Dungeon and stage name.
+4. Selected character portrait or artwork.
+5. Loading progress bar.
+6. Loading percentage.
+7. Rotating gameplay tips.
+
+Use the selected dungeon and selected hero passed from the previous screens.
+
+==================================================
+B. KOTLIN COMPOSE CODE
+
+kotlin
+@Composable
+fun StageLoadingScreen(
+    regionName: String,
+    dungeonName: String,
+    heroName: String,
+    progress: Float,
+    tip: String,
+    onLoadingComplete: () -> Unit
+) {
+    val safeProgress = progress.coerceIn(0f, 1f)
+    var completed by remember { mutableStateOf(false) }
+
+    LaunchedEffect(safeProgress) {
+        if (safeProgress >= 1f && !completed) {
+            completed = true
+            onLoadingComplete()
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF101B35))
+            .padding(20.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                regionName,
+                color = Color(0xFFFFD36A),
+                fontSize = 17.sp
+            )
+
+            Text(
+                dungeonName,
+                color = Color.White,
+                fontSize = 23.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(vertical = 24.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFF1B3150)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                "STAGE PREVIEW",
+                color = Color(0xFFFFD36A),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Text(
+            "HERO: $`heroName",
+            color = Color.White,
+            fontSize = 16.sp
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        LinearProgressIndicator(
+            progress = { safeProgress },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(9.dp),
+            color = Color(0xFFFFD36A),
+            trackColor = Color(0xFF354563)
+        )
+
+        Text(
+            "LOADING `${(safeProgress * 100).toInt()}%",
+            color = Color.White,
+            fontSize = 14.sp
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            tip,
+            color = Color.LightGray,
+            fontSize = 13.sp,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+
+==================================================
+C. IMPORTANT LOADING ARCHITECTURE
+
+The progress value must represent actual loading progress.
+
+Do not use a fake progress animation that claims assets are loaded when they are not.
+
+Prepare the following loading tasks:
+• Load stage configuration.
+• Load stage environment.
+• Load selected hero assets.
+• Load monster assets.
+• Initialize combat systems.
+• Initialize player controls.
+• Verify stage readiness.
+
+Only navigate to Combat Stage when all required loading tasks are complete.
+
+Prevent duplicate navigation when loading reaches 100%.
+
+==================================================
+D. NAVIGATION
+
+Connect:
+
+STEP 07 DUNGEON SELECTION
+→ STEP 08 STAGE LOADING
+→ STEP 09 COMBAT STAGE
+
+Pass:
+• Selected hero.
+• Hero class.
+• Hero gender.
+• Region ID.
+• Dungeon ID.
+• Dungeon configuration.
+
+Preserve all selected data.
+
+==================================================
+E. VISUAL DESIGN
+
+• Portrait 9:16.
+• Blue-and-gold fantasy identity.
+• Mushroom Forest background for the first stage.
+• Character artwork should match the selected hero.
+• Elegant loading progress bar.
+• Readable stage title.
+• Consistent UI styling with previous screens.
+
+==================================================
+F. VALIDATION
+
+• Build the Android project.
+• Test loading progress.
+• Test asset-loading failures.
+• Test duplicate-navigation prevention.
+• Verify correct hero and dungeon data.
+• Verify STEP 01–07 remain functional.
+
+Report all created and modified files and the actual build result.
+
+Do not claim testing succeeded unless it was performed.
+
+3. ระบบเชื่อมต่อ
+
+STEP 07 — DUNGEON SELECTION
+
+STEP 08 — STAGE LOADING
+
+ขั้นนี้
+
+STEP 09 — COMBAT STAGE
+
+จุดสำคัญ: Loading ต้องตรวจสอบว่าทรัพยากรพร้อมจริง ไม่ใช่แค่แถบเปอร์เซ็นต์วิ่งครบ 100% แล้วพาเข้าเกม
+
+ขั้นต่อไปคือ STEP 09 — COMBAT STAGE ซึ่งเป็นหัวใจหลักของเกม ระบบต่อสู้มุมมองบุคคลที่หนึ่ง มือและอาวุธอยู่ด้านหน้าครับ
+
+ลุยครับ! ตอนนี้ถึงขั้นสำคัญที่สุดของเกมแล้ว เพราะเราจะเริ่มสร้างระบบที่ผู้เล่นได้ลงสนามต่อสู้จริง ๆ
+
+STEP 09 — COMBAT STAGE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. รูปแบบการต่อสู้ที่เราจะสร้าง
+
+มุมมองปกติเป็น First-Person
+
+• นักดาบ: เห็นมือและดาบอยู่ด้านหน้า
+
+• นักธนู: เห็นมือและคันธนู
+
+• นักเวท: เห็นมือและคทาหรือพลังเวท
+
+• มอนสเตอร์อยู่ด้านหน้าผู้เล่น
+
+• เดินหน้า ถอยหลัง หลบซ้าย หลบขวา และแดชได้
+
+• มีระบบโจมตีธรรมดา สกิล และ Ultimate
+
+เมื่อใช้ Ultimate: กล้องจะเปลี่ยนไปเห็นตัวละคร Chibi เต็มตัว พร้อมแสดงท่าไม้ตาย จากนั้นกลับสู่มุมมอง First-Person
+
+2. ชุดคำสั่งและโค้ดสำหรับ Gemini
+
+ผมจัดให้เป็นแพ็กเกจเดียว โดยให้ Gemini ตรวจสอบเอนจินและโครงสร้างโปรเจกต์จริงก่อน เพราะระบบต่อสู้ 3D ไม่ควรเอา UI Kotlin Compose มาแทนระบบเกมเพลย์
+
+SONIC ARCANUM — STEP 09
+COMBAT STAGE — CORE GAMEPLAY IMPLEMENTATION
+
+ROLE:
+You are the Lead Game Developer, Gameplay Programmer, 3D Gameplay Engineer, and Combat System Designer.
+
+PROJECT:
+Continue the EXISTING SONIC ARCANUM project directly from STEP 08 STAGE LOADING.
+
+CRITICAL PROJECT RULES:
+• Do not create a new project.
+• Do not reset the project.
+• Do not delete previously implemented work.
+• Inspect the actual project engine, scene structure, assets, scripts, and existing controls before editing.
+• Use the project's actual game engine and scripting system.
+• Do not substitute a UI mockup for real gameplay.
+• Do not assume Kotlin Compose is the gameplay engine.
+• Preserve all previous screens and navigation.
+• Do not introduce multiplayer, servers, voice recognition, or voice-based combat.
+
+==================================================
+1. CORE GAMEPLAY CAMERA
+==================================================
+
+Implement a FIRST-PERSON fantasy action combat system.
+
+Normal gameplay camera:
+• First-person perspective.
+• Player hands and equipped weapon visible in the foreground.
+• Monsters appear in front of the player.
+• Camera follows player movement.
+• Smooth camera movement.
+• Appropriate weapon positioning and animation.
+
+This is NOT a firearm shooter.
+
+Weapon appearance depends on selected hero class:
+
+SWORDSMAN:
+• First-person hands.
+• Sword model.
+• Sword attack animations.
+• Melee hit detection.
+
+ARCHER:
+• First-person hands.
+• Bow model.
+• Bow drawing and release animations.
+• Arrow projectile system.
+
+MAGE:
+• First-person hands.
+• Magic staff or magical hands.
+• Magic projectile system.
+• Spell casting effects.
+
+Use the existing selected hero class and gender.
+
+==================================================
+2. PLAYER MOVEMENT
+
+Implement mobile touch controls.
+
+Movement:
+• Forward.
+• Backward.
+• Left.
+• Right.
+
+Combat movement:
+• Forward dash.
+• Backward dash.
+• Left dodge.
+• Right dodge.
+
+Requirements:
+• Responsive touch input.
+• Smooth movement.
+• Dash cooldown.
+• Temporary dodge invulnerability only if supported by the combat architecture.
+• Prevent movement outside the playable arena.
+• Support portrait mobile screens.
+
+==================================================
+3. COMBAT CONTROLS
+
+Create touch buttons:
+
+• ATTACK
+• SKILL 1
+• SKILL 2
+• SKILL 3
+• DASH
+• ULTIMATE
+
+Each button must trigger actual gameplay behavior.
+
+Do not make decorative or non-functional buttons.
+
+Use the selected character class to determine available attacks.
+
+SWORDSMAN:
+1. Basic Sword Attack.
+2. Sword Combo.
+3. Dash Strike.
+4. Whirlwind Slash.
+5. Ultimate.
+
+ARCHER:
+1. Basic Arrow Shot.
+2. Rapid Shot.
+3. Backstep.
+4. Arrow Rain.
+5. Ultimate.
+
+MAGE:
+1. Magic Bolt.
+2. Fire Burst.
+3. Magic Shield.
+4. Arcane Wave.
+5. Ultimate.
+
+==================================================
+4. MONSTER SYSTEM
+
+Create a functional enemy combat system.
+
+First environment:
+MUSHROOM FOREST.
+
+Requirements:
+• Mushroom-themed monsters.
+• Enemy health.
+• Enemy movement.
+• Enemy attack behavior.
+• Player detection.
+• Damage calculation.
+• Hit reaction.
+• Death animation or defeat state.
+• Respawn or stage completion logic where appropriate.
+
+Enemies should:
+• Patrol when the player is not detected.
+• Approach the player when detected.
+• Attack within attack range.
+• Receive damage from the correct weapon or spell.
+• Stop attacking when defeated.
+
+Use the actual project engine's collision, physics, and navigation systems.
+
+==================================================
+5. PLAYER HUD
+
+Display:
+• Player HP.
+• Player MP.
+• Player Level.
+• Enemy HP when targeting an enemy.
+• Skill cooldown indicators.
+• Ultimate energy gauge.
+
+Use a consistent blue-and-gold fantasy UI.
+
+The HUD must remain readable on portrait 9:16 screens.
+
+==================================================
+6. ULTIMATE CINEMATIC TRANSFORMATION
+
+This is a signature feature of SONIC ARCANUM.
+
+NORMAL MODE:
+First-person camera with hands and weapon visible.
+
+ULTIMATE MODE:
+1. Trigger the selected hero's Ultimate.
+2. Transition the camera away from first-person.
+3. Display the full-body CHIBI version of the selected hero.
+4. Play a class-specific Ultimate animation.
+5. Display the attack effect and damage.
+6. Return the camera to first-person.
+7. Restore normal combat controls.
+
+CHIBI REQUIREMENTS:
+• Classic cute fantasy game proportions.
+• Short body and large head.
+• Recognizable selected class and gender.
+• Sword, bow, or magic weapon must match the selected class.
+• Do not use realistic human proportions.
+
+The Ultimate cinematic should be short and optimized for mobile performance.
+
+==================================================
+7. COMBAT STAGE ENVIRONMENT
+
+First playable environment:
+MUSHROOM FOREST.
+
+Requirements:
+• Mushroom trees.
+• Forest vegetation.
+• Recognizable mushroom-themed enemies.
+• Playable combat arena.
+• Collision boundaries.
+• Appropriate lighting.
+• Clear enemy visibility.
+
+Preserve the original-inspired monster and stage identity.
+
+Do not invent unrelated stages or replace the first environment.
+
+==================================================
+8. GAMEPLAY ARCHITECTURE
+
+Separate gameplay systems into reusable modules or components:
+
+• PlayerController
+• FirstPersonCamera
+• WeaponController
+• CombatController
+• EnemyController
+• HealthSystem
+• ManaSystem
+• SkillSystem
+• DashSystem
+• UltimateController
+• CombatHUD
+• StageManager
+
+Adapt names and implementation to the existing engine.
+
+Avoid duplicate systems if equivalent components already exist.
+
+==================================================
+9. REQUIRED GAMEPLAY FLOW
+
+STEP 08 STAGE LOADING
+→ STEP 09 COMBAT STAGE
+→ PLAYER MOVEMENT
+→ ENEMY DETECTION
+→ PLAYER ATTACK
+→ DAMAGE CALCULATION
+→ ENEMY DEFEAT
+→ STAGE COMPLETION
+
+The game must be playable, not just a static screen.
+
+==================================================
+10. PERFORMANCE AND VALIDATION
+
+Optimize for Android mobile devices.
+
+• Avoid unnecessary high-poly assets.
+• Use efficient effects.
+• Avoid excessive particles.
+• Maintain responsive touch controls.
+• Test camera behavior.
+• Test all three hero classes.
+• Test enemy damage and defeat.
+• Test dash cooldown.
+• Test HP and MP.
+• Test Ultimate camera transition.
+• Test return from Chibi cinematic.
+• Verify STEP 01–08 remain intact.
+
+==================================================
+11. REPORT BEFORE FINALIZING
+
+Report:
+1. Actual game engine detected.
+2. Existing scenes and systems reused.
+3. New scripts or components created.
+4. Files modified.
+5. Implemented gameplay features.
+6. Build or preview test results.
+7. Remaining bugs or incomplete features.
+
+IMPORTANT:
+Do not claim that a feature works unless it has actually been implemented and tested.
+
+Do not replace the existing project with a mockup.
+
+Implement STEP 09 inside the existing SONIC ARCANUM project.
+
+3. โครงสร้างการทำงาน
+
+STEP 08 — STAGE LOADING
+
+STEP 09 — COMBAT STAGE
+
+กำลังพัฒนา
+
+SWORD
+
+BOW
+
+MAGIC
+
+STEP 10 — BOSS BATTLE
+
+เป้าหมายของ STEP 09: ต้องเล่นได้จริงทั้ง 3 อาชีพ ไม่ใช่แค่มีหน้าจอสวย ๆ และปุ่มที่กดแล้วไม่มีอะไรเกิดขึ้น
+
+เมื่อ Gemini ทำขั้นนี้เสร็จ เราจะตรวจระบบต่อสู้ก่อน แล้วค่อยไป STEP 10 — BOSS BATTLE ครับ
+
+ไปต่อครับ! ตอนนี้เข้าสู่ STEP 10 — BOSS BATTLE ระบบต่อสู้กับบอสประจำด่าน ซึ่งจะต่อยอดจากระบบ Combat Stage ใน STEP 09
+
+ขั้นนี้เราจะเพิ่มความพิเศษให้บอส ทั้งขนาด รูปแบบการโจมตี แถบพลังชีวิต และท่าไม้ตายเฉพาะตัว
+
+STEP 10 — BOSS BATTLE
+
+1. รูปแบบบอสตัวแรก
+
+
+
+
+บอสแรก: MUSHROOM FOREST GUARDIAN
+
+แนวทางการออกแบบ:
+
+• เป็นผู้พิทักษ์ป่า รูปร่างต้นไม้ยักษ์
+
+• มีเห็ดและเถาวัลย์เป็นองค์ประกอบ
+
+• ขนาดใหญ่กว่ามอนสเตอร์ทั่วไป
+
+• มี HP Bar ขนาดใหญ่ด้านบน
+
+• มีรูปแบบการโจมตีหลายแบบ
+
+• เมื่อ HP ต่ำจะเข้าสู่ Enrage Phase
+
+2. ระบบต่อสู้กับบอส
+
+
+ระบบ
+รายละเอียด
+
+Boss HP
+แถบพลังชีวิตด้านบน
+
+Phase 1
+โจมตีพื้นฐาน
+
+Phase 2
+เพิ่มความเร็วและความรุนแรง
+
+Special Attack
+เหวี่ยงเถาวัลย์และกระแทกพื้น
+
+Enrage
+เพิ่มความดุดันเมื่อ HP ต่ำ
+
+Victory
+แสดงผลเมื่อเอาชนะบอส
+
+
+
+3. คำสั่งและโค้ดสำหรับ Gemini
+
+SONIC ARCANUM — STEP 10
+BOSS BATTLE SYSTEM IMPLEMENTATION
+
+Continue the EXISTING SONIC ARCANUM project directly from STEP 09 COMBAT STAGE.
+
+ROLE:
+Lead Gameplay Engineer, Boss AI Programmer, Combat Designer.
+
+CRITICAL:
+• Do not create a new project.
+• Do not reset the project.
+• Preserve STEP 01–09.
+• Inspect existing engine, combat architecture, enemy AI, collision, health, and scene systems.
+• Reuse existing systems wherever possible.
+• Do not create duplicate player controllers or health systems.
+• Do not replace the actual gameplay with a visual mockup.
+• Do not claim features are implemented unless they are tested.
+
+==================================================
+1. FIRST BOSS
+==================================================
+
+Boss ID: MF_BOSS_001
+
+Name: MUSHROOM FOREST GUARDIAN
+
+Visual identity:
+• Giant ancient forest tree creature.
+• Mushroom growths and roots.
+• Large wooden arms.
+• Magical glowing eyes.
+• Fantasy forest guardian appearance.
+• Stylized 3D design consistent with the game.
+
+The boss must be significantly larger than normal enemies.
+
+==================================================
+2. BOSS HEALTH SYSTEM
+
+Implement:
+• Dedicated boss health component.
+• Large boss HP bar at the top of the screen.
+• Boss name and level.
+• Damage feedback.
+• Health percentage.
+• Defeat state.
+
+Suggested prototype values:
+• Boss HP: 5000.
+• Phase 1: Above 50% HP.
+• Phase 2: At or below 50% HP.
+• Enrage: At or below 20% HP.
+
+These values are initial balancing placeholders.
+
+==================================================
+3. BOSS AI AND ATTACK PATTERNS
+
+Create reusable boss behavior.
+
+ATTACK 01 — ROOT STRIKE:
+• Roots emerge from the ground.
+• Damage players within the marked area.
+• Add a visible warning before impact.
+
+ATTACK 02 — VINE SWEEP:
+• The boss swings a large vine or wooden arm.
+• Player can dodge left or right.
+
+ATTACK 03 — GROUND SLAM:
+• The boss strikes the ground.
+• Create a visible impact effect.
+• Apply area damage.
+
+ATTACK 04 — SUMMON MINIONS:
+• Summon a limited number of mushroom enemies.
+• Prevent unlimited enemy spawning.
+
+Each attack needs:
+• Animation.
+• Telegraph or warning.
+• Damage.
+• Cooldown.
+• Recovery period.
+
+==================================================
+4. BOSS PHASES
+
+PHASE 1:
+• Basic attacks.
+• Moderate attack speed.
+• Learnable attack patterns.
+
+PHASE 2:
+• Trigger at 50% HP.
+• More aggressive attacks.
+• Faster attack cycles.
+• New attack combinations.
+
+ENRAGE:
+• Trigger at 20% HP.
+• Stronger attacks.
+• More intense visual effects.
+• Clear warning animation.
+
+Phase changes must happen only once per threshold.
+
+==================================================
+5. FIRST-PERSON BOSS CAMERA
+
+Maintain the established first-person combat camera.
+
+• Boss remains visible in front of the player.
+• Support smooth camera tracking.
+• Support player forward/backward movement and directional dodge.
+• Allow circling or repositioning around the boss within the supported arena design.
+• Keep the game fundamentally compatible with the existing combat architecture.
+
+Do not change normal gameplay into third-person.
+
+==================================================
+6. BOSS HUD
+
+Display:
+• Boss name.
+• Boss HP.
+• Boss level.
+• Current phase indicator.
+• Player HP and MP.
+• Skill cooldowns.
+• Ultimate energy.
+
+Use the established blue-and-gold fantasy UI.
+
+==================================================
+7. BOSS DEFEAT
+
+When boss HP reaches zero:
+• Stop boss attacks.
+• Play defeat animation.
+• Disable further damage to the defeated boss.
+• Trigger boss victory state.
+• Notify Stage Manager.
+• Prepare STEP 11 STAGE RESULT.
+
+==================================================
+8. ARCHITECTURE
+
+Reuse or create modular components as appropriate:
+
+• BossController
+• BossHealth
+• BossAI
+• BossAttackPattern
+• BossPhaseManager
+• BossHUD
+• BossRewardHandler
+
+Integrate with existing:
+• PlayerController
+• CombatController
+• HealthSystem
+• DashSystem
+• SkillSystem
+• UltimateController
+• StageManager
+
+==================================================
+9. VALIDATION
+
+Test:
+• Boss spawn.
+• Boss health reduction.
+• All attack patterns.
+• Attack warnings.
+• Player dodge interaction.
+• Phase transitions.
+• Enrage behavior.
+• Boss defeat.
+• Transition to Stage Result.
+
+Verify STEP 01–09 remain intact.
+
+REPORT:
+• Files created.
+• Files modified.
+• Boss AI features completed.
+• Build and gameplay test results.
+• Known issues.
+
+Continue development inside the existing SONIC ARCANUM project.
+
+4. ลำดับระบบ
+
+STEP 09 — COMBAT STAGE
+
+STEP 10 — BOSS BATTLE
+
+ขั้นนี้
+
+STEP 11 — STAGE RESULT
+
+จุดที่ต้องรักษาไว้: บอสยังต้องสู้ด้วยมุมมอง First-Person เหมือนเกมปกติ ไม่เปลี่ยนเป็นเกมมุมมองบุคคลที่สามครับ
+
+ขั้นต่อไปคือ STEP 11 — STAGE RESULT หน้าสรุปผลหลังผ่านด่านหรือเอาชนะบอสครับ
+
+ไปต่อครับ! ตอนนี้เข้าสู่ STEP 11 — STAGE RESULT หน้าสรุปผลหลังจากผู้เล่นผ่านด่านหรือเอาชนะบอส
+
+ขั้นนี้จะเชื่อมกับระบบ Combat Stage และ Boss Battle เพื่อบันทึกผลการเล่นและรางวัลที่ได้รับ
+
+STEP 11 — STAGE RESULT
+
+1. รูปแบบหน้าจอ
+
+
+
+
+องค์ประกอบหน้าจอ:
+
+• คำว่า STAGE CLEAR หรือ BOSS DEFEATED
+
+• ระดับคะแนน S / A / B / C
+
+• เวลาที่ใช้
+
+• จำนวนมอนสเตอร์ที่กำจัด
+
+• EXP ที่ได้รับ
+
+• Gold และไอเทมรางวัล
+
+• ปุ่ม RETRY
+
+• ปุ่ม NEXT STAGE
+
+• ปุ่ม RETURN TO LOBBY
+
+2. ระบบคำนวณคะแนน
+
+คะแนนเริ่มต้นใช้เป็นระบบจำลองก่อน สามารถปรับสมดุลภายหลังได้
+
+
+คะแนน
+ระดับ
+
+90–100
+S
+
+80–89
+A
+
+65–79
+B
+
+50–64
+C
+
+ต่ำกว่า 50
+D
+
+
+
+ปัจจัยการคำนวณ:
+
+• เวลาที่ใช้
+
+• HP ที่เหลือ
+
+• จำนวนครั้งที่ถูกโจมตี
+
+• การกำจัดมอนสเตอร์
+
+• การเอาชนะบอส
+
+3. คำสั่งและโค้ดสำหรับ Gemini
+
+SONIC ARCANUM — STEP 11
+STAGE RESULT IMPLEMENTATION
+
+Continue the EXISTING SONIC ARCANUM project directly from STEP 10 BOSS BATTLE.
+
+ROLE:
+Lead Android Developer, Gameplay Systems Engineer, UI Engineer.
+
+CRITICAL:
+• Do not create a new project.
+• Do not reset the project.
+• Preserve STEP 01–10.
+• Inspect the existing game engine and project architecture.
+• Reuse existing stage, player, health, reward, and navigation systems.
+• Do not duplicate existing models.
+• Do not replace gameplay with a static mockup.
+
+==================================================
+1. STAGE RESULT DATA MODEL
+==================================================
+
+Create StageResult.kt.
+
+kotlin
+data class StageResult(
+    val stageId: Int,
+    val cleared: Boolean,
+    val score: Int,
+    val rank: String,
+    val elapsedSeconds: Int,
+    val enemiesDefeated: Int,
+    val playerHpRemaining: Int,
+    val expEarned: Int,
+    val goldEarned: Int
+)
+
+
+==================================================
+2. RANK CALCULATION
+
+Create a reusable rank calculator.
+
+kotlin
+fun calculateRank(score: Int): String {
+    return when {
+        score >= 90 -> "S"
+        score >= 80 -> "A"
+        score >= 65 -> "B"
+        score >= 50 -> "C"
+        else -> "D"
+    }
+}
+
+
+Clamp the score to the range 0–100.
+
+Use actual combat results as inputs. Do not invent gameplay statistics.
+
+==================================================
+3. STAGE RESULT SCREEN
+
+Create StageResultScreen.kt.
+
+Display:
+• STAGE CLEAR or STAGE FAILED.
+• Rank.
+• Score.
+• Time elapsed.
+• Enemies defeated.
+• Remaining HP.
+• EXP earned.
+• Gold earned.
+• Item rewards if actually awarded.
+
+Visual design:
+• Portrait 9:16.
+• Blue-and-gold fantasy interface.
+• Large rank emblem.
+• Reward icons.
+• Clear visual hierarchy.
+• Consistent style with previous screens.
+
+==================================================
+4. NAVIGATION BUTTONS
+
+RETRY:
+Restart the current dungeon using the existing stage-loading pipeline.
+
+NEXT STAGE:
+Open the next dungeon only if it is unlocked.
+
+RETURN TO LOBBY:
+Return to Main Lobby while preserving character progression.
+
+Prevent duplicate reward claims or repeated result submissions.
+
+==================================================
+5. PROGRESSION AND REWARDS
+
+Integrate with existing player progression systems.
+
+• Add EXP earned.
+• Add Gold earned.
+• Update level when EXP thresholds are reached.
+• Update stage unlock state after a successful clear.
+• Save results using the project's existing persistence mechanism.
+
+Do not invent an online backend or server.
+
+Use local persistence if no existing persistence system is available.
+
+==================================================
+6. FAILURE CONDITIONS
+
+If the player loses:
+• Display STAGE FAILED.
+• Do not unlock the next stage.
+• Do not award clear-only rewards.
+• Allow RETRY or RETURN TO LOBBY.
+
+==================================================
+7. VALIDATION
+
+Test:
+• Normal stage clear.
+• Boss clear.
+• Stage failure.
+• Rank calculation.
+• EXP progression.
+• Gold rewards.
+• Next stage unlock.
+• Retry navigation.
+• Return to Lobby.
+• Duplicate reward prevention.
+
+Verify STEP 01–10 remain intact.
+
+REPORT:
+• Files created.
+• Files modified.
+• Reward system integration.
+• Build result.
+• Actual gameplay test results.
+• Remaining issues.
+
+Continue inside the existing SONIC ARCANUM project.
+
+4. การเชื่อมต่อ
+
+STEP 10 — BOSS BATTLE
+
+STEP 11 — STAGE RESULT
+
+ขั้นนี้
+
+STEP 12 — RETURN / NEXT STAGE
+
+ข้อสำคัญ: ระบบรางวัลต้องอ้างอิงผลการเล่นจริง และต้องป้องกันการรับรางวัลซ้ำเมื่อผู้เล่นกดปุ่มหลายครั้ง
+
+ขั้นสุดท้ายของเส้นทางเกมชุดแรกคือ STEP 12 — RETURN / NEXT STAGE ครับ
+
+มาถึงขั้นสุดท้ายของเส้นทางเกมชุดแรกแล้วครับ! ต่อจาก STEP 11 เราจะทำระบบกลับไปเล่นด่านถัดไป โดยไม่ต้องย้อนเริ่มเกมใหม่
+
+STEP 12 — RETURN / NEXT STAGE
+
+1. ระบบการเดินทางหลังจบด่าน
+
+
+
+
+หลังจากผู้เล่นจบด่าน จะมี 3 ทางเลือก:
+
+
+ปุ่ม
+การทำงาน
+
+RETRY
+เล่นด่านเดิมอีกครั้ง
+
+NEXT STAGE
+เข้าสู่ด่านถัดไป
+
+RETURN TO LOBBY
+กลับหน้าล็อบบี้
+
+
+
+ระบบต้องรักษา Level, EXP, Gold, ตัวละคร และไอเทมที่ได้รับ
+
+2. โค้ดและคำสั่งสำหรับ Gemini
+
+SONIC ARCANUM — STEP 12
+RETURN / NEXT STAGE SYSTEM
+
+Continue the EXISTING SONIC ARCANUM project directly from STEP 11 STAGE RESULT.
+
+ROLE:
+Lead Game Systems Engineer, Android Developer, Progression Architect.
+
+CRITICAL PROJECT RULES:
+• Continue the existing project.
+• Do not reset or recreate it.
+• Preserve STEP 01–11.
+• Inspect existing navigation and progression architecture.
+• Reuse existing Hero, DungeonInfo, StageResult, and player progression models.
+• Do not create duplicate systems.
+• Do not introduce multiplayer or server functionality.
+
+==================================================
+1. POST-STAGE NAVIGATION
+==================================================
+
+Implement three navigation actions:
+
+RETRY:
+• Reload the current dungeon.
+• Preserve the selected hero.
+• Restart stage combat state.
+• Reset temporary HP/MP and enemy states according to existing rules.
+• Do not award duplicate completion rewards.
+
+NEXT STAGE:
+• Identify the next stage in the same region.
+• Verify its unlock condition.
+• Load the next stage through the existing Stage Loading system.
+• Preserve player progression and selected hero.
+
+RETURN TO LOBBY:
+• Navigate to Main Lobby.
+• Preserve earned EXP, Gold, items, level, and unlocked stages.
+• Preserve selected hero.
+
+==================================================
+2. PROGRESSION MANAGER
+
+Create or reuse ProgressionManager.
+
+Responsibilities:
+• Track cleared stages.
+• Track unlocked stages.
+• Track player EXP.
+• Track player level.
+• Track Gold.
+• Track collected items.
+• Validate stage access.
+
+Use existing project persistence.
+
+If no persistence exists, use local storage appropriate to the actual game engine.
+
+==================================================
+3. STAGE FLOW
+
+Implement the following navigation:
+
+STAGE RESULT
+|
+|--- RETRY
+| |
+| └── STAGE LOADING → CURRENT STAGE
+|
+|--- NEXT STAGE
+| |
+| └── STAGE LOADING → NEXT UNLOCKED STAGE
+|
+└--- RETURN TO LOBBY
+|
+└── MAIN LOBBY
+
+If no next stage exists:
+• Disable NEXT STAGE.
+• Display an appropriate message.
+• Allow RETURN TO LOBBY.
+
+==================================================
+4. DATA INTEGRITY
+
+• Do not reset player progression when restarting a stage.
+• Prevent duplicate rewards.
+• Prevent entering locked stages.
+• Prevent invalid stage IDs.
+• Save progression after successful completion.
+• Restore saved progression when reopening the game.
+
+==================================================
+5. UI REQUIREMENTS
+
+• Portrait 9:16.
+• Blue-and-gold fantasy design.
+• Consistent button styles.
+• Clear navigation feedback.
+• Show the next stage name when available.
+• Provide appropriate locked or completed indicators.
+
+==================================================
+6. VALIDATION
+
+Test:
+1. Retry current stage.
+2. Complete a stage and unlock the next stage.
+3. Enter the next stage.
+4. Return to Lobby.
+5. Restore progression after app restart.
+6. Prevent duplicate rewards.
+7. Attempt to enter a locked stage.
+8. Handle the final stage with no next stage.
+
+Verify STEP 01–11 remain functional.
+
+REPORT:
+• Files created.
+• Files modified.
+• Progression systems reused.
+• Navigation integration.
+• Actual build result.
+• Actual test results.
+• Remaining issues.
+
+Continue development inside the existing SONIC ARCANUM project.
+
+3. ภาพรวมเส้นทางเกมชุดแรก
+
+SONIC ARCANUM — FIRST GAME FLOW
+
+• STEP 01 — Game Startup
+
+• STEP 02 — Title Screen
+
+• STEP 03 — Character Selection
+
+• STEP 04 — Character Profile
+
+• STEP 05 — Main Lobby
+
+• STEP 06 — World Map
+
+• STEP 07 — Dungeon Selection
+
+• STEP 08 — Stage Loading
+
+• STEP 09 — Combat Stage
+
+• STEP 10 — Boss Battle
+
+• STEP 11 — Stage Result
+
+• STEP 12 — Return / Next Stage
+
+4. หลัง STEP 12 เราควรทำอะไร?
+
+ผมแนะนำให้เปลี่ยนจากการเพิ่มหน้าจอใหม่ ไปสู่การตรวจสอบและรวมระบบทั้งเกมก่อน
+
+NEXT MILESTONE — FULL GAME INTEGRATION & TESTING
+
+• ตรวจทุกหน้า STEP 01–12
+
+• ตรวจการเชื่อมต่อทุกปุ่ม
+
+• ตรวจข้อมูลตัวละครและการเปลี่ยนอาชีพ
+
+• ตรวจระบบต่อสู้ทั้ง 3 อาชีพ
+
+• ตรวจบอสและรางวัล
+
+• ตรวจการบันทึกความคืบหน้า
+
+• แก้บั๊กและทดสอบบน Android จริง
+
+สำคัญ: ตอนนี้เรามีแผนและโค้ดตั้งต้นครบ 12 ขั้นแล้ว แต่ยังไม่ได้หมายความว่า Gemini สร้างและทดสอบเกมครบแล้ว ต้องตรวจโปรเจกต์จริงก่อนประกาศว่าเวอร์ชันแรกสมบูรณ์ครับ

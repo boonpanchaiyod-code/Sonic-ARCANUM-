@@ -1,0 +1,262 @@
+ได้เลยครับพี่ริว เราข้ามภาพชั่วคราว แล้วทำโค้ด STEP 04 ต่อก่อน เมื่อโควต้าภาพกลับมา เราค่อยสร้างภาพให้ตรงกับโค้ดครับ
+
+SONIC ARCANUM — STEP 04
+
+CHARACTER PROFILE — Kotlin Code
+
+เป้าหมาย: สร้างหน้าข้อมูลตัวละครที่รองรับทั้ง 3 อาชีพ และ 2 เพศ โดยใช้หน้าจอเดียวกัน
+
+1. โค้ดหน้าข้อมูลตัวละคร
+
+kotlin
+package com.sonicarcanum.game.character
+
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import com.sonicarcanum.game.R
+
+data class CharacterStats(
+    val hp: Int,
+    val atk: Int,
+    val def: Int,
+    val spd: Int
+)
+
+data class CharacterSkill(
+    val name: String,
+    val description: String
+)
+
+fun getStats(heroClass: HeroClass): CharacterStats {
+    return when (heroClass) {
+        HeroClass.SWORDSMAN ->
+            CharacterStats(100, 80, 90, 70)
+
+        HeroClass.ARCHER ->
+            CharacterStats(75, 90, 55, 100)
+
+        HeroClass.MAGE ->
+            CharacterStats(70, 100, 50, 75)
+    }
+}
+
+fun getSkills(heroClass: HeroClass): List<CharacterSkill> {
+    return when (heroClass) {
+        HeroClass.SWORDSMAN -> listOf(
+            CharacterSkill("Basic Attack", "ฟันดาบ"),
+            CharacterSkill("Sword Combo", "โจมตีต่อเนื่อง"),
+            CharacterSkill("Dash Strike", "พุ่งเข้าฟัน"),
+            CharacterSkill("Whirlwind Slash", "ฟันรอบตัว"),
+            CharacterSkill("Ultimate", "ท่าไม้ตาย")
+        )
+
+        HeroClass.ARCHER -> listOf(
+            CharacterSkill("Basic Shot", "ยิงธนู"),
+            CharacterSkill("Rapid Shot", "ยิงต่อเนื่อง"),
+            CharacterSkill("Backstep", "ถอยหลบ"),
+            CharacterSkill("Arrow Rain", "ฝนธนู"),
+            CharacterSkill("Ultimate", "ท่าไม้ตาย")
+        )
+
+        HeroClass.MAGE -> listOf(
+            CharacterSkill("Magic Bolt", "ยิงเวทมนตร์"),
+            CharacterSkill("Fire Burst", "ระเบิดไฟ"),
+            CharacterSkill("Magic Shield", "เกราะเวท"),
+            CharacterSkill("Arcane Wave", "คลื่นพลังเวท"),
+            CharacterSkill("Ultimate", "ท่าไม้ตาย")
+        )
+    }
+}
+
+@Composable
+fun CharacterProfileScreen(
+    hero: Hero,
+    onBack: () -> Unit,
+    onConfirm: (Hero) -> Unit
+) {
+    val stats = getStats(hero.heroClass)
+    val skills = getSkills(hero.heroClass)
+
+    val characterImage = when (hero.heroClass) {
+        HeroClass.SWORDSMAN -> if (
+            hero.gender == HeroGender.MALE
+        ) R.drawable.swordsman_male
+        else R.drawable.swordsman_female
+
+        HeroClass.ARCHER -> if (
+            hero.gender == HeroGender.MALE
+        ) R.drawable.archer_male
+        else R.drawable.archer_female
+
+        HeroClass.MAGE -> if (
+            hero.gender == HeroGender.MALE
+        ) R.drawable.mage_male
+        else R.drawable.mage_female
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF10264D))
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
+        Text(
+            "SONIC ARCANUM",
+            color = Color.White,
+            fontSize = 27.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            "CHARACTER PROFILE",
+            color = Color(0xFF66CCFF),
+            fontSize = 19.sp
+        )
+
+        Spacer(Modifier.height(18.dp))
+
+        // Character portrait
+        Image(
+            painter = painterResource(characterImage),
+            contentDescription = hero.name,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(260.dp)
+                .clip(RoundedCornerShape(18.dp)),
+            contentScale = ContentScale.Fit
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            hero.name,
+            color = Color.White,
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            "$`{hero.heroClass} | `${hero.gender}",
+            color = Color(0xFFFFD76A),
+            fontSize = 15.sp
+        )
+
+        Spacer(Modifier.height(20.dp))
+
+        ProfileSection("CHARACTER STATUS")
+
+        StatBar("HP", stats.hp)
+        StatBar("ATK", stats.atk)
+        StatBar("DEF", stats.def)
+        StatBar("SPD", stats.spd)
+
+        Spacer(Modifier.height(20.dp))
+
+        ProfileSection("SKILLS")
+
+        skills.forEachIndexed { index, skill ->
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF193C70)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp)
+                ) {
+                    Text(
+                        "$`{index + 1}. `${skill.name}",
+                        color = Color(0xFFFFD76A),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                   
+
+
+2. ภาพตัวละครที่ต้องเตรียมใน Android
+
+
+Drawable
+ตัวละคร
+
+swordsman_male
+นักดาบชาย
+
+swordsman_female
+นักดาบหญิง
+
+archer_male
+นักธนูชาย
+
+archer_female
+นักธนูหญิง
+
+mage_male
+นักเวทชาย
+
+mage_female
+นักเวทหญิง
+
+
+
+วางภาพไว้ใน app/src/main/res/drawable/
+
+3. การเชื่อมต่อระบบ
+
+text
+TITLE SCREEN
+
+     |
+     v
+CHARACTER SELECTION
+
+     |
+     v
+CHARACTER PROFILE
+
+     |
+     v
+CONFIRM CHARACTER
+
+     |
+     v
+MAIN LOBBY (STEP 05)
+
+
+4. สถานะ STEP 04
+
+โค้ดต้นแบบเสร็จ
+
+• โครงสร้าง Character Profile
+
+• ระบบค่าสถานะ
+
+• ระบบแยกทักษะ 3 อาชีพ
+
+• รองรับชายและหญิง
+
+• ปุ่มย้อนกลับและยืนยัน
+
+• ใส่ภาพตัวละครจริง
+
+• ทดสอบ Build บน Android
+
+หมายเหตุ: ค่าสถานะยังเป็นค่าจำลอง และต้องรวมกับโมเดล Hero จาก STEP 03 ในโปรเจกต์เดียวกัน รวมถึงเพิ่มไฟล์ภาพทั้งหกก่อน Build จริง
+
+ขั้นต่อไป STEP 05 — MAIN LOBBY
+
+เราจะออกแบบหน้าหลักหลังเลือกตัวละครเสร็จ มีตัวละครจิบิ เมนูหลัก และทางเข้าสู่แผนที่ผจญภัย โดยรักษาธีมภาพเดิมครับ

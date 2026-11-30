@@ -1,0 +1,6 @@
+{
+  "name": "SONIC ARCANUM",
+  "description": "A blue-and-gold fantasy action RPG featuring three hero classes, first-person elemental combat, cinematic ultimate skills, and chapter progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

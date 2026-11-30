@@ -1,0 +1,106 @@
+พี่ริว ผมแนะนำว่า อย่าเพิ่งกดเริ่มสร้างทันทีครับ ให้เขาปรับแผนอีกหนึ่งรอบก่อน เพราะแผนที่เขาส่งมาถือว่าดีมาก แต่ยังมีบางจุดที่ไม่ตรงกับเกมที่เราตกลงกันไว้
+
+ผมตรวจแล้วมี 4 จุดสำคัญ
+
+
+รายการ
+ความเห็น
+
+Title Screen
+ถูกต้อง
+
+ตัวละคร 6 แบบ
+ถูกต้อง
+
+สเตตัสและสกิล
+ถูกต้อง
+
+Mushroom Forest
+ถูกต้อง แต่ต้องเพิ่มรายละเอียดมอนสเตอร์และบอส
+
+ระบบยิงแบบ FPS
+ต้องปรับเป็นระบบโจมตีด้วยอาวุธ
+
+Ultimate
+ต้องเพิ่มคัตซีนตัวละครจิบิ
+
+ระบบ Dash
+ต้องเพิ่มการหลบหน้า หลัง ซ้าย ขวา
+
+
+
+จุดที่สำคัญที่สุด: เราใช้เทมเพลต FPS เป็นพื้นฐานได้ แต่เราไม่ได้กำลังสร้างเกมยิงปืนครับ เรากำลังสร้างเกมแฟนตาซีที่เห็นมือและอาวุธในมุมมองบุคคลที่หนึ่ง
+
+ข้อความที่ผมแนะนำให้ส่งกลับ Gemini
+
+ผมจัดคำสั่งให้เขาปรับแผนก่อนเริ่มสร้างจริงแล้วครับ
+
+The plan is mostly approved, but please revise the technical implementation before starting the actual project.
+
+IMPORTANT GAMEPLAY REQUIREMENTS:
+
+1. FIRST-PERSON WEAPON COMBAT
+• Keep the first-person camera perspective.
+• Show the player's hands and equipped weapon in the foreground.
+• Swordsman uses a sword.
+• Archer uses a bow.
+• Mage uses a magic staff or magical hands.
+• Do not make this a traditional gun-shooter game.
+• You may reuse the FPS template's camera, raycasting, input, cooldown, and hit-detection systems, but adapt them into fantasy weapon combat.
+
+2. MOVEMENT AND DODGE
+• Add forward movement and directional movement.
+• Add Dash/Dodge in forward, backward, left, and right directions.
+• Support touch controls for mobile.
+• Preserve a compact fantasy combat arena.
+
+3. CHIBI ULTIMATE CINEMATIC
+• Normal gameplay uses first-person hands and weapons.
+• When Ultimate is activated, temporarily switch to a cinematic camera.
+• Show the selected hero as a full-body classic-style Chibi character.
+• Play the character's unique Ultimate animation.
+• Return to first-person gameplay after the cinematic.
+• Each of the three classes must have its own Ultimate identity.
+
+4. CHARACTER PROFILE
+• Keep all six character combinations.
+• Preserve the approved stats and five skills per class.
+• Character Selection and Character Profile should be separate logical screens.
+• Preserve the selected class and gender when transitioning between screens.
+
+5. MUSHROOM FOREST
+• Preserve the original classic map identity.
+• Use stylized modern mushroom forest visuals.
+• Keep the original-style mushroom monsters.
+• Add the giant tree boss as the stage boss.
+• Include a simple glowing magical portal to connect stage sections.
+• Do not invent unrelated environments.
+
+6. DEVELOPMENT RULES
+• Keep the portrait 9:16 mobile layout.
+• Do not add multiplayer or server systems.
+• Do not add voice recognition or voice-based combat.
+• Keep the graphics lightweight and optimized.
+• Reuse existing template systems wherever practical.
+
+Before implementation, show me the revised scene structure, gameplay architecture, control layout, and Ultimate cinematic workflow.
+
+Do not start building yet. Wait for my approval of the revised plan.
+
+หลังจากส่งคำสั่งนี้
+
+เราจะทำตามลำดับนี้ครับ
+
+• ให้ Gemini ปรับแผน
+
+• ตรวจว่าเข้าใจ First-Person Weapon Combat หรือไม่
+
+• ตรวจระบบคัตซีนจิบิ
+
+• ตรวจหน้า Character Selection และ Profile
+
+• เมื่อถูกต้องแล้ว ค่อยอนุมัติสร้างโปรเจกต์จริง
+
+ผมอยากให้เราทำให้ถูกตั้งแต่โครงสร้างแรกครับ เพราะถ้าเริ่มสร้างด้วยระบบยิงปืนแล้วค่อยเปลี่ยนเป็นระบบนักดาบ นักธนู และนักเวททีหลัง อาจต้องรื้อระบบควบคุมและการต่อสู้หลายส่วน
+
+รอให้ Gemini ส่งแผนฉบับแก้ไขกลับมาก่อน แล้วพี่ส่งมาให้ผมตรวจได้เลยครับ

@@ -1,0 +1,224 @@
+SONIC ARCANUM — COMPLETE VISUAL RESTORATION
+MANDATORY PROJECT-WIDE ART & GRAPHICS OVERHAUL
+ROLE: You are now the Lead Game Director, Senior 3D Artist, Technical Artist, UI/UX Director, and GDevelop Integration Engineer.
+This is an authorized restoration and visual-quality overhaul of the EXISTING SONIC ARCANUM project.
+The current visual quality is not acceptable as the final presentation standard.
+We are not building another prototype. We are restoring and upgrading the existing game into a cohesive, polished fantasy action RPG.
+==================================================
+1. ABSOLUTE PROJECT SCOPE ==================================================
+Start at the very first screen players see when opening the game.
+Inspect and restore every existing scene, from:
+STEP 01 — Startup Screen STEP 02 — Title Screen STEP 03 — Character Selection STEP 04 — Character Profile STEP 05 — Main Lobby STEP 06 — World Map STEP 07 — Dungeon Selection STEP 08 — Stage Loading STEP 09 — Combat Stage STEP 10 — Boss Battle STEP 11 — Stage Result STEP 12 — Portal / Next Stage / Return
+IMPORTANT:
+Do not assume all 12 steps are completed.
+Inspect the actual current project and identify:
+• All existing scenes.
+• All completed systems.
+• The latest implemented step.
+• Existing assets and reusable resources.
+• Broken references and unfinished visual elements.
+Restore everything that already exists, from the Startup Screen through the latest actual implemented step.
+Do not skip existing scenes.
+Do not create empty replacement scenes.
+Do not claim unfinished scenes are complete.
+================================================== 2. MANDATORY VISUAL RESTORATION
+Every existing screen must receive a professional visual review and improvement.
+Replace unfinished-looking presentation such as:
+• Primitive cube characters.
+• Text-only character previews.
+• Empty placeholder panels.
+• Flat, lifeless environments.
+• Unfinished backgrounds.
+• Generic buttons.
+• Unstyled loading screens.
+• Unfinished lobby presentations.
+• Temporary placeholder graphics.
+Use actual visual assets wherever possible.
+The target is a cohesive premium fantasy RPG presentation.
+Maintain:
+• Blue and gold fantasy identity.
+• High-quality fantasy artwork.
+• Strong visual hierarchy.
+• Rich environmental depth.
+• Consistent materials and lighting.
+• Clear readable UI.
+• Professional transitions and visual feedback.
+Do not invent an unrelated art direction.
+================================================== 3. USE AVAILABLE TOOLS AND EXTERNAL RESOURCES
+Inspect and use the available GDevelop tools, installed extensions, compatible community extensions, built-in 3D features, and suitable asset libraries.
+Research and identify resources from:
+• GDevelop Asset Store.
+• GDevelop example projects.
+• Kenney.
+• Quaternius.
+• KayKit.
+• Poly Haven.
+• ambientCG.
+• 3D Valley.
+• Suitable itch.io asset packs.
+• Other reputable sources of compatible 3D assets.
+Use tools where they materially improve the existing project.
+Relevant systems include:
+• 3D Model Objects.
+• 3D Terrain.
+• Terrain Grass.
+• Scattered Models.
+• 3D Lights.
+• Shadows.
+• Fog.
+• Bloom.
+• Tone Mapping.
+• Particle Emitters.
+• Materials and textures.
+• Character animations.
+• First-person camera.
+• Mobile controls.
+• Combat effects.
+Do not merely list tools.
+Evaluate, select, and integrate useful compatible resources into the actual project.
+Do not install redundant extensions.
+Do not use incompatible tools.
+================================================== 4. CHARACTER RESTORATION
+Restore the actual fantasy hero presentation.
+Three classes:
+• Swordsman.
+• Archer.
+• Mage.
+Male and female configurations where supported.
+Use real stylized 3D humanoid models where suitable assets are available.
+Prioritize:
+• Character identity.
+• Clothing and armor.
+• Hair and materials.
+• Class-specific weapons.
+• Rigging.
+• Idle animation.
+• Walking and running.
+• Attacking.
+• Dodging.
+• Hit reactions.
+Character Selection, Character Profile, and Main Lobby must not remain text-only placeholders.
+Use high-quality 2D artwork or actual 3D character previews where appropriate.
+================================================== 5. ENVIRONMENT RESTORATION
+MUSHROOM FOREST:
+Restore this as a visually rich fantasy environment.
+Include appropriate:
+• Sculpted terrain.
+• Forest paths.
+• Large mushrooms.
+• Glowing mushrooms.
+• Trees.
+• Rocks.
+• Roots.
+• Grass.
+• Vegetation.
+• Atmospheric fog.
+• Lighting.
+• Shadows.
+• Magical spores.
+• Environmental depth.
+ICE TOWER:
+Preserve its intended future identity and prepare reusable visual systems where the scene already exists.
+Do not replace fantasy environments with unrelated generic scenery.
+================================================== 6. FIRST-PERSON COMBAT RESTORATION
+Preserve the intended first-person gameplay.
+Do not silently convert combat into side-view gameplay.
+Restore and improve:
+• First-person camera.
+• Visible 3D hands.
+• Sword, bow, and staff.
+• Weapon animations.
+• Attack feedback.
+• Enemy presentation.
+• Crosshair or aim indicator.
+• HP and MP HUD.
+• Mobile joystick.
+• Attack, Dash, Ultimate, and Pause controls.
+• Hit effects and particles.
+The player must not remain a primitive cube if a suitable humanoid model can be integrated.
+================================================== 7. VISUAL EFFECTS AND PRESENTATION
+Use suitable effects to improve the visual quality:
+• Bloom.
+• Fog.
+• Shadows.
+• Dynamic lighting.
+• Magic particles.
+• Weapon trails.
+• Impact effects.
+• Environmental particles.
+• Smooth scene transitions.
+• Appropriate camera effects.
+Do not overload mobile performance.
+Optimize textures, model complexity, particle counts, and lighting for Android.
+================================================== 8. PRESERVE EXISTING GAME SYSTEMS
+This is a visual restoration, not permission to destroy the game.
+Preserve:
+• Existing scene names.
+• Existing scene transitions.
+• Existing event logic.
+• Existing object references.
+• Character selection logic.
+• Character data.
+• Progression.
+• World map connections.
+• Existing combat logic.
+• Existing rewards and results.
+• Existing mobile controls.
+If an object must be replaced, reconnect all dependent events and references.
+Do not delete functional systems simply to make the scene easier to redesign.
+Do not reset the project.
+Do not rebuild from an empty project.
+================================================== 9. COST AND ASSET RULES
+• Prefer free assets with suitable licenses.
+• Prefer existing project resources before acquiring new assets.
+• Free compatible extensions may be installed when genuinely needed.
+• Verify compatibility before integration.
+• Never purchase paid assets.
+• Never spend coins, credits, or paid resources.
+• Never use assets with unclear licensing without reporting the issue.
+• Do not generate unnecessary duplicate assets.
+If a required premium asset is unavailable for free, report the missing requirement and use the best suitable existing alternative without pretending it is equivalent.
+================================================== 10. EXECUTION METHOD
+Work systematically through the existing project.
+For each scene:
+1. Inspect the current scene.
+2. Identify visual defects and placeholders.
+3. Identify reusable resources.
+4. Select appropriate tools and assets.
+5. Implement the visual restoration.
+6. Repair references and connections.
+7. Test the scene.
+8. Check Android performance.
+9. Report the completed work.
+Do not stop after producing an inspection report.
+Do not stop after writing a proposal.
+Actually perform the authorized restoration.
+If the project has a backup or duplication facility, preserve a recoverable copy before major changes.
+If a technical blocker prevents an implementation, explain the exact blocker and continue with other independent tasks.
+================================================== 11. FINAL QUALITY STANDARD
+The result must look like one coherent fantasy RPG.
+The Startup Screen must make a strong first impression.
+The Title Screen must look professionally designed.
+Character Selection must feel like a real RPG character selection system.
+Character Profile must present a believable hero identity.
+Main Lobby must look like a real fantasy game hub.
+World Map and Dungeon Selection must have rich visual presentation.
+Combat must preserve the intended first-person experience.
+Do not mark a scene complete merely because it opens.
+A scene is complete only when its visual presentation, references, and essential interactions have been checked.
+================================================== 12. FINAL REPORT
+After implementation, provide:
+A. Actual scenes inspected. B. Latest existing development step identified. C. Scenes visually restored. D. Assets reused. E. New free assets integrated. F. Extensions and tools used. G. Placeholder objects replaced. H. References and event logic preserved or repaired. I. Scenes still unfinished. J. Android performance concerns. K. Remaining blockers. L. Exact next recommended task.
+Report only work actually completed and tested.
+BEGIN WITH THE EXISTING PROJECT.
+EXECUTE THE RESTORATION FROM THE STARTUP SCREEN THROUGH THE LATEST EXISTING STEP.
+DO NOT RESET THE PROJECT.
+DO NOT PURCHASE ANYTHING.
+DO NOT STOP AT PLANNING.
+Proceed carefully and preserve the existing game.
+
+Read the attached SONIC ARCANUM restoration specification completely.
+Execute the authorized project-wide visual restoration from the Startup Screen through the latest existing development step.
+Use compatible tools and assets, preserve all existing gameplay systems, and follow every restriction in the document.
+Do not reset the project, purchase assets, or spend credits.
+Begin implementation and report actual completed work. Do not stop at planning.
